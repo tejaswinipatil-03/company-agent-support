@@ -1,12 +1,35 @@
+from contextlib import asynccontextmanager
+
 import chromadb
 from fastapi import FastAPI, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-from sqlalchemy import create_engine, text
+from sqlalchemy import text
 
+from app.auth import seed_first_admin
 from app.config import settings
+from app.database import Base, SessionLocal, engine
+from app.routers.auth_router import router as auth_router
 
-app = FastAPI(title="Enterprise Support AI Agent", version="0.1.0")
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    """Create tables and seed the first admin on startup."""
+    Base.metadata.create_all(bind=engine)
+    db = SessionLocal()
+    try:
+        seed_first_admin(db)
+    finally:
+        db.close()
+    yield
+
+
+app = FastAPI(
+    title="Enterprise Support AI Agent",
+    version="0.2.0",
+    root_path=settings.root_path,
+    lifespan=lifespan,
+)
 
 origins = [o.strip() for o in settings.cors_origins.split(",") if o.strip()]
 app.add_middleware(
@@ -17,7 +40,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-engine = create_engine(settings.mysql_url, pool_pre_ping=True)
+app.include_router(auth_router)
 
 
 @app.get("/health")

@@ -13,7 +13,14 @@ class Settings(BaseSettings):
     chroma_host: str = "chromadb"
     chroma_port: int = 8000
 
+    admin_email: str = "admin@example.com"
+    admin_password: str = "change_me_admin_password"
+    admin_name: str = "System Admin"
+
+    jwt_secret: str = "change_me_random_secret_key"
+    jwt_expire_minutes: int = 60
     cors_origins: str = "http://localhost:8080"
+    root_path: str = "/api"
 
     @property
     def mysql_url(self) -> str:
