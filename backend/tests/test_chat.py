@@ -230,3 +230,41 @@ def test_gemini_error_and_timeout_handling(client, monkeypatch):
     )
     assert res_504.status_code == 504
     assert "timed out" in res_504.json()["detail"].lower()
+
+
+def test_gemini_idk_returns_empty_sources(client, monkeypatch):
+    _, emp_headers, _ = _seed_users_and_docs(client)
+
+    # Even when chunks match, if Gemini says "I don't know", sources must be empty
+    monkeypatch.setattr(rag, "call_gemini", lambda prompt: "I don't know.")
+    idk_res = client.post(
+        "/chat/ask",
+        headers=emp_headers,
+        json={"question": "How often are company laptops replaced by IT support?"},
+    )
+    assert idk_res.status_code == 200
+    assert idk_res.json() == {"answer": "I don't know.", "sources": []}
+
+
+def test_gemini_errors_are_logged_and_short_for_user(client, monkeypatch):
+    _, emp_headers, _ = _seed_users_and_docs(client)
+
+    # Internal Gemini exception must not be leaked to the user
+    class _BrokenClient:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        class models:
+            @staticmethod
+            def generate_content(*args, **kwargs):
+                raise RuntimeError("secret-internal-gemini-stacktrace")
+
+    monkeypatch.setattr(rag.genai, "Client", _BrokenClient)
+    err_res = client.post(
+        "/chat/ask",
+        headers=emp_headers,
+        json={"question": "How often are company laptops replaced by IT support?"},
+    )
+    assert err_res.status_code == 502
+    assert "secret-internal-gemini-stacktrace" not in err_res.json()["detail"]
+    assert "temporarily unavailable" in err_res.json()["detail"].lower()

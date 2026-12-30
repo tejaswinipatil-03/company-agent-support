@@ -243,3 +243,35 @@ def test_upload_rollback_on_indexing_failure(client, test_env, monkeypatch):
     assert db.query(Document).count() == 0
     assert db.query(DocumentRole).count() == 0
     assert os.listdir(upload_dir) == []
+
+
+def test_upload_accepts_comma_separated_and_rejects_invalid_roles(client):
+    headers = _admin_headers(client)
+
+    # Comma-separated roles (like Swagger UI sends)
+    ok_res = client.post(
+        "/documents/upload",
+        headers=headers,
+        files={"file": ("handbook.pdf", _make_pdf_bytes(["Handbook text"]), "application/pdf")},
+        data={"allowed_roles": "employee, approver, admin"},
+    )
+    assert ok_res.status_code == 201
+    assert ok_res.json()["allowed_roles"] == ["admin", "approver", "employee"]
+
+    # Invalid role in comma-separated list -> 422
+    bad_comma = client.post(
+        "/documents/upload",
+        headers=headers,
+        files={"file": ("handbook.pdf", _make_pdf_bytes(["Handbook text"]), "application/pdf")},
+        data={"allowed_roles": "employee,superuser"},
+    )
+    assert bad_comma.status_code == 422
+
+    # Invalid role in repeated list -> 422
+    bad_repeated = client.post(
+        "/documents/upload",
+        headers=headers,
+        files={"file": ("handbook.pdf", _make_pdf_bytes(["Handbook text"]), "application/pdf")},
+        data={"allowed_roles": ["employee", "guest"]},
+    )
+    assert bad_repeated.status_code == 422

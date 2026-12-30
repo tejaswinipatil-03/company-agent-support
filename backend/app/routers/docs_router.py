@@ -15,15 +15,33 @@ from app.vector_store import delete_document_chunks, index_document_chunks
 router = APIRouter(prefix="/documents", tags=["documents"])
 
 
+def _parse_allowed_roles(raw_roles: list[str]) -> set[RoleEnum]:
+    """Accept repeated form fields or comma-separated role strings and validate them."""
+    parsed: set[RoleEnum] = set()
+    for item in raw_roles:
+        for part in item.split(","):
+            token = part.strip()
+            if not token:
+                continue
+            try:
+                parsed.add(RoleEnum(token))
+            except ValueError as exc:
+                raise HTTPException(
+                    status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                    detail=f"Invalid role '{token}'. Allowed roles: employee, approver, admin",
+                ) from exc
+    return parsed
+
+
 @router.post("/upload", response_model=DocumentResponse, status_code=status.HTTP_201_CREATED)
 async def upload_document(
     file: UploadFile = File(...),
-    allowed_roles: list[RoleEnum] = Form(...),
+    allowed_roles: list[str] = Form(..., description="Roles: employee, approver, admin (comma-separated or repeated)"),
     db: Session = Depends(get_db),
     current_user: User = Depends(require_role(RoleEnum.admin)),
 ):
     """Admin-only endpoint to upload, validate, chunk, and index a text-based PDF."""
-    unique_roles = set(allowed_roles)
+    unique_roles = _parse_allowed_roles(allowed_roles)
     if not unique_roles:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,

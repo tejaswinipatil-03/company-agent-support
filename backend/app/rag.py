@@ -1,4 +1,5 @@
 from concurrent.futures import ThreadPoolExecutor, TimeoutError as FuturesTimeoutError
+import logging
 
 from fastapi import HTTPException, status
 from google import genai
@@ -8,6 +9,8 @@ from app.config import settings
 from app.models import RoleEnum
 from app.schemas import AskResponse, SourceCitation
 from app.vector_store import search_role_chunks
+
+logger = logging.getLogger(__name__)
 
 SYSTEM_INSTRUCTIONS = (
     "You are a helpful enterprise support assistant. "
@@ -41,7 +44,7 @@ def call_gemini(prompt: str) -> str:
     if not settings.gemini_api_key or settings.gemini_api_key == "your_gemini_api_key_here":
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="Gemini API key is not configured",
+            detail="AI service is not configured.",
         )
 
     client = genai.Client(api_key=settings.gemini_api_key)
@@ -62,6 +65,7 @@ def call_gemini(prompt: str) -> str:
             future = executor.submit(_generate)
             answer = future.result(timeout=settings.gemini_timeout_seconds)
     except FuturesTimeoutError as exc:
+        logger.warning("Gemini API request timed out after %ss", settings.gemini_timeout_seconds)
         raise HTTPException(
             status_code=status.HTTP_504_GATEWAY_TIMEOUT,
             detail="The AI service timed out. Please try again.",
@@ -69,9 +73,10 @@ def call_gemini(prompt: str) -> str:
     except HTTPException:
         raise
     except Exception as exc:
+        logger.exception("Gemini API error: %s", exc)
         raise HTTPException(
             status_code=status.HTTP_502_BAD_GATEWAY,
-            detail=f"The AI service returned an error: {exc}",
+            detail="The AI service is temporarily unavailable. Please try again.",
         ) from exc
 
     return answer or "I don't know."
@@ -86,7 +91,8 @@ def answer_question(question: str, role: RoleEnum) -> AskResponse:
     prompt = build_prompt(question, chunks)
     answer = call_gemini(prompt)
 
-    if answer.lower().strip().rstrip(".") == "i don't know":
+    normalized = answer.lower().strip()
+    if normalized.rstrip(".") == "i don't know" or normalized.startswith("i don't know"):
         return AskResponse(answer="I don't know.", sources=[])
 
     seen: set[tuple[str, int]] = set()

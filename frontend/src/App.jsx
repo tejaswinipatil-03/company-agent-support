@@ -1,22 +1,103 @@
 import { useEffect, useState } from "react";
+import { clearToken, getMe, getToken, logout, setUnauthorizedHandler } from "./api";
+import ChatPage from "./pages/ChatPage";
+import LoginPage from "./pages/LoginPage";
+import UploadPage from "./pages/UploadPage";
 
 export default function App() {
-  const [health, setHealth] = useState("Checking...");
+  const [user, setUser] = useState(null);
+  const [checkingSession, setCheckingSession] = useState(true);
+  const [activeTab, setActiveTab] = useState("chat");
+  const [authMessage, setAuthMessage] = useState("");
 
   useEffect(() => {
-    fetch("/api/health")
-      .then((res) => res.json())
-      .then((data) => setHealth(JSON.stringify(data)))
-      .catch((err) => setHealth(`Error: ${err.message}`));
+    setUnauthorizedHandler((msg) => {
+      setUser(null);
+      setActiveTab("chat");
+      setAuthMessage(msg || "Session expired. Please log in again.");
+    });
+
+    const token = getToken();
+    if (!token) {
+      setCheckingSession(false);
+      return;
+    }
+
+    getMe()
+      .then((me) => setUser(me))
+      .catch(() => {
+        clearToken();
+        setUser(null);
+      })
+      .finally(() => setCheckingSession(false));
   }, []);
 
+  async function handleLogout() {
+    await logout();
+    setUser(null);
+    setActiveTab("chat");
+    setAuthMessage("");
+  }
+
+  if (checkingSession) {
+    return (
+      <div className="auth-container">
+        <div className="card">Checking session...</div>
+      </div>
+    );
+  }
+
+  if (!user) {
+    return (
+      <LoginPage
+        initialMessage={authMessage}
+        onLoginSuccess={(loggedInUser) => {
+          setAuthMessage("");
+          setUser(loggedInUser);
+          setActiveTab("chat");
+        }}
+      />
+    );
+  }
+
   return (
-    <main style={{ fontFamily: "sans-serif", padding: "2rem" }}>
-      <h1>Enterprise Support AI Agent</h1>
-      <p>Stage 1 — Step 1: Infrastructure &amp; Health Check</p>
-      <p>
-        <strong>Backend Health (/api/health):</strong> {health}
-      </p>
-    </main>
+    <div className="app-shell">
+      <header className="topbar">
+        <div className="topbar-left">
+          <span className="brand">Enterprise Support AI</span>
+          <nav className="nav-tabs">
+            <button
+              type="button"
+              className={`nav-btn ${activeTab === "chat" ? "active" : ""}`}
+              onClick={() => setActiveTab("chat")}
+            >
+              Chat
+            </button>
+            {user.role === "admin" && (
+              <button
+                type="button"
+                className={`nav-btn ${activeTab === "upload" ? "active" : ""}`}
+                onClick={() => setActiveTab("upload")}
+              >
+                Upload PDFs
+              </button>
+            )}
+          </nav>
+        </div>
+
+        <div className="topbar-right">
+          <span className="user-badge">
+            {user.email} ({user.role})
+          </span>
+          <button type="button" className="btn secondary" onClick={handleLogout}>
+            Logout
+          </button>
+        </div>
+      </header>
+
+      <main className="main-content">
+        {activeTab === "upload" && user.role === "admin" ? <UploadPage /> : <ChatPage />}
+      </main>
+    </div>
   );
 }
