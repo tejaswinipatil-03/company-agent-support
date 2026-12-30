@@ -1,0 +1,147 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R 7 0 R 9 0 R 11 0 R 13 0 R] /Count 6 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 15 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 406 >>
+stream
+BT
+/F1 11 Tf
+50 750 Td
+15 TL
+(Admin Operations Manual - Page 1: Backups & Recovery \(ADM-101\)) Tj
+T* () Tj
+T* (Policy Code ADM-101 defines database backup schedules. Incremental MySQL backups run) Tj
+T* (every 6 hours, and a full encrypted snapshot runs daily at 02:00 UTC.) Tj
+T* () Tj
+T* (The Recovery Point Objective \(RPO\) is 6 hours and the Recovery Time Objective \(RTO\) is 4) Tj
+T* (hours.) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 6 0 R /Resources << /Font << /F1 15 0 R >> >> >>
+endobj
+6 0 obj
+<< /Length 344 >>
+stream
+BT
+/F1 11 Tf
+50 750 Td
+15 TL
+(Admin Operations Manual - Page 2: Document & Role Audits \(ADM-204\)) Tj
+T* () Tj
+T* (Policy Code ADM-204 requires system admins to audit ChromaDB document role permissions) Tj
+T* (on the first Monday of every month.) Tj
+T* () Tj
+T* (Updated policy PDFs must be re-indexed within 24 hours of HR publication.) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 8 0 R /Resources << /Font << /F1 15 0 R >> >> >>
+endobj
+8 0 obj
+<< /Length 408 >>
+stream
+BT
+/F1 11 Tf
+50 750 Td
+15 TL
+(Admin Operations Manual - Page 3: Incident Severity & Paging \(ADM-301\)) Tj
+T* () Tj
+T* (Policy Code ADM-301 defines incident response targets: Sev-1 outages require on-call) Tj
+T* (acknowledgment within 15 minutes, and Sev-2 incidents within 1 hour.) Tj
+T* () Tj
+T* (A blameless post-mortem document must be published within 5 business days of Sev-1) Tj
+T* (resolution.) Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 10 0 R /Resources << /Font << /F1 15 0 R >> >> >>
+endobj
+10 0 obj
+<< /Length 361 >>
+stream
+BT
+/F1 11 Tf
+50 750 Td
+15 TL
+(Admin Operations Manual - Page 4: User Onboarding & Offboarding \(ADM-401\)) Tj
+T* () Tj
+T* (Policy Code ADM-401 requires admins to disable user accounts and revoke active JWT) Tj
+T* (sessions within 1 hour of receiving an HR offboarding notice.) Tj
+T* () Tj
+T* (Shared internal service tokens must be rotated every 90 days.) Tj
+ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 12 0 R /Resources << /Font << /F1 15 0 R >> >> >>
+endobj
+12 0 obj
+<< /Length 353 >>
+stream
+BT
+/F1 11 Tf
+50 750 Td
+15 TL
+(Admin Operations Manual - Page 5: API Quotas & Rate Limits \(ADM-501\)) Tj
+T* () Tj
+T* (Policy Code ADM-501 configures automated usage alerts when daily Gemini API calls reach) Tj
+T* (80% of the configured quota.) Tj
+T* () Tj
+T* (During external LLM outages, admins must enable maintenance mode on the chat endpoint.) Tj
+ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 14 0 R /Resources << /Font << /F1 15 0 R >> >> >>
+endobj
+14 0 obj
+<< /Length 245 >>
+stream
+BT
+/F1 11 Tf
+50 750 Td
+15 TL
+(Admin Operations Manual - Page 6: Log Retention \(ADM-601\)) Tj
+T* () Tj
+T* (Policy Code ADM-601 requires rotating application logs weekly and archiving system error) Tj
+T* (logs in cold storage for 180 days.) Tj
+ET
+endstream
+endobj
+15 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 16
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000147 00000 n 
+0000000274 00000 n 
+0000000731 00000 n 
+0000000858 00000 n 
+0000001253 00000 n 
+0000001380 00000 n 
+0000001839 00000 n 
+0000001967 00000 n 
+0000002380 00000 n 
+0000002509 00000 n 
+0000002914 00000 n 
+0000003043 00000 n 
+0000003340 00000 n 
+trailer
+<< /Size 16 /Root 1 0 R >>
+startxref
+3411
+%%EOF

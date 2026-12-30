@@ -1,0 +1,153 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R 7 0 R 9 0 R 11 0 R 13 0 R] /Count 6 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 15 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 490 >>
+stream
+BT
+/F1 11 Tf
+50 750 Td
+15 TL
+(IT Security Policy - Page 1: Passwords & MFA \(SEC-101\)) Tj
+T* () Tj
+T* (Policy Code SEC-101 requires all corporate passwords to be at least 14 characters long) Tj
+T* (and include uppercase, lowercase, numbers, and symbols. Passwords must be rotated every) Tj
+T* (180 days.) Tj
+T* () Tj
+T* (Multi-factor authentication \(MFA\) is mandatory for all SSO logins. Engineers with) Tj
+T* (production environment access must use a FIDO2 hardware security key.) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 6 0 R /Resources << /Font << /F1 15 0 R >> >> >>
+endobj
+6 0 obj
+<< /Length 483 >>
+stream
+BT
+/F1 11 Tf
+50 750 Td
+15 TL
+(IT Security Policy - Page 2: Laptop Lifecycle & Loss Reporting \(SEC-102\)) Tj
+T* () Tj
+T* (Policy Code SEC-102 states that company-issued laptops are replaced every 36 months \(3) Tj
+T* (years\) by IT Support. Full-disk encryption must remain enabled at all times.) Tj
+T* () Tj
+T* (If a company laptop or mobile device is lost or stolen, the employee must report it to) Tj
+T* (SEC-DESK within 2 hours so remote wipe can be triggered immediately.) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 8 0 R /Resources << /Font << /F1 15 0 R >> >> >>
+endobj
+8 0 obj
+<< /Length 390 >>
+stream
+BT
+/F1 11 Tf
+50 750 Td
+15 TL
+(IT Security Policy - Page 3: VPN & Public Wi-Fi \(SEC-201\)) Tj
+T* () Tj
+T* (Policy Code SEC-201 mandates using the corporate WireGuard VPN whenever connecting from) Tj
+T* (public Wi-Fi, hotels, or airports. Split-tunneling is disabled by default.) Tj
+T* () Tj
+T* (Active VPN sessions automatically time out and require re-authentication after 12 hours.) Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 10 0 R /Resources << /Font << /F1 15 0 R >> >> >>
+endobj
+10 0 obj
+<< /Length 448 >>
+stream
+BT
+/F1 11 Tf
+50 750 Td
+15 TL
+(IT Security Policy - Page 4: Phishing & Support SLAs \(SEC-202\)) Tj
+T* () Tj
+T* (Policy Code SEC-202 instructs employees to forward any suspicious or phishing emails as) Tj
+T* (an attachment to phish@northstar.example without clicking links.) Tj
+T* () Tj
+T* (IT Support targets a 24-hour response SLA for urgent security or lockout tickets, and a) Tj
+T* (72-hour SLA for standard software or hardware requests.) Tj
+ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 12 0 R /Resources << /Font << /F1 15 0 R >> >> >>
+endobj
+12 0 obj
+<< /Length 458 >>
+stream
+BT
+/F1 11 Tf
+50 750 Td
+15 TL
+(IT Security Policy - Page 5: USB & SaaS Controls \(SEC-301, SEC-302\)) Tj
+T* () Tj
+T* (Policy Code SEC-301 blocks removable USB storage devices on all corporate workstations) Tj
+T* (by default. Temporary exceptions require CISO approval.) Tj
+T* () Tj
+T* (Policy Code SEC-302 prohibits connecting unapproved third-party SaaS apps or AI tools to) Tj
+T* (corporate Google Workspace accounts without an InfoSec vendor review.) Tj
+ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 14 0 R /Resources << /Font << /F1 15 0 R >> >> >>
+endobj
+14 0 obj
+<< /Length 409 >>
+stream
+BT
+/F1 11 Tf
+50 750 Td
+15 TL
+(IT Security Policy - Page 6: Data Classification & Retention \(SEC-303\)) Tj
+T* () Tj
+T* (Policy Code SEC-303 classifies company data into Public, Internal, and Confidential.) Tj
+T* (Customer PII and payroll files are strictly Confidential.) Tj
+T* () Tj
+T* (Internal chat logs are retained for 90 days, while audited financial records must be) Tj
+T* (retained for 7 years.) Tj
+ET
+endstream
+endobj
+15 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 16
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000147 00000 n 
+0000000274 00000 n 
+0000000815 00000 n 
+0000000942 00000 n 
+0000001476 00000 n 
+0000001603 00000 n 
+0000002044 00000 n 
+0000002172 00000 n 
+0000002672 00000 n 
+0000002801 00000 n 
+0000003311 00000 n 
+0000003440 00000 n 
+0000003901 00000 n 
+trailer
+<< /Size 16 /Root 1 0 R >>
+startxref
+3972
+%%EOF
