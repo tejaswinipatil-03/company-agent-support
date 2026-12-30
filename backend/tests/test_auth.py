@@ -77,6 +77,7 @@ def test_login_success_and_failure(client):
 
     unknown = _login(client, "nobody@example.com", settings.admin_password)
     assert unknown.status_code == 401
+    assert bad_pw.json()["detail"] == unknown.json()["detail"] == "Invalid email or password"
 
 
 def test_me_and_logout_revokes_token(client):

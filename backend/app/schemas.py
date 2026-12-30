@@ -31,3 +31,15 @@ class TokenResponse(BaseModel):
     access_token: str
     token_type: str = "bearer"
     user: UserResponse
+
+
+class DocumentResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    filename: str
+    page_count: int
+    chunk_count: int
+    allowed_roles: list[RoleEnum]
+    uploaded_by: int
+    created_at: datetime

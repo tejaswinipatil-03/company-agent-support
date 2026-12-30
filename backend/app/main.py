@@ -10,6 +10,7 @@ from app.auth import seed_first_admin
 from app.config import settings
 from app.database import Base, SessionLocal, engine
 from app.routers.auth_router import router as auth_router
+from app.routers.docs_router import router as docs_router
 
 
 @asynccontextmanager
@@ -41,6 +42,7 @@ app.add_middleware(
 )
 
 app.include_router(auth_router)
+app.include_router(docs_router)
 
 
 @app.get("/health")
