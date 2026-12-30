@@ -43,3 +43,17 @@ class DocumentResponse(BaseModel):
     allowed_roles: list[RoleEnum]
     uploaded_by: int
     created_at: datetime
+
+
+class AskRequest(BaseModel):
+    question: str = Field(min_length=1, max_length=2000)
+
+
+class SourceCitation(BaseModel):
+    document_name: str
+    page: int
+
+
+class AskResponse(BaseModel):
+    answer: str
+    sources: list[SourceCitation]

@@ -90,7 +90,10 @@ def test_env(tmp_path, monkeypatch):
 
     app.dependency_overrides[get_db] = _override_get_db
 
-    ephemeral_chroma = chromadb.EphemeralClient()
+    ephemeral_chroma = chromadb.PersistentClient(
+        path=str(tmp_path / "chroma"),
+        settings=chromadb.config.Settings(anonymized_telemetry=False),
+    )
     monkeypatch.setattr(vector_store, "get_chroma_client", lambda: ephemeral_chroma)
     monkeypatch.setattr(settings, "upload_dir", str(tmp_path / "uploads"))
 

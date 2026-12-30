@@ -23,6 +23,10 @@ class Settings(BaseSettings):
     root_path: str = "/api"
 
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
+    similarity_threshold: float = 0.30
+    gemini_api_key: str = ""
+    gemini_model: str = "gemini-2.5-flash"
+    gemini_timeout_seconds: int = 15
     max_upload_size_mb: int = 10
     upload_dir: str = "/app/uploads"
 

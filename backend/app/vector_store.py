@@ -65,3 +65,48 @@ def delete_document_chunks(document_id: int, client: chromadb.ClientAPI | None =
     """Remove all vectors for a given document_id from ChromaDB."""
     collection = get_docs_collection(client)
     collection.delete(where={"document_id": document_id})
+
+
+def search_role_chunks(
+    query: str,
+    role: RoleEnum,
+    top_k: int = 5,
+    similarity_threshold: float | None = None,
+    client: chromadb.ClientAPI | None = None,
+) -> list[dict]:
+    """Search ChromaDB for chunks the given role is allowed to see."""
+    collection = get_docs_collection(client)
+    if collection.count() == 0:
+        return []
+
+    model = get_embedding_model()
+    query_embedding = model.encode([query], normalize_embeddings=True).tolist()
+
+    role_field = f"role_{role.value}"
+    results = collection.query(
+        query_embeddings=query_embedding,
+        n_results=top_k,
+        where={role_field: True},
+        include=["documents", "metadatas", "distances"],
+    )
+
+    docs = results.get("documents", [[]])[0]
+    metas = results.get("metadatas", [[]])[0]
+    distances = results.get("distances", [[]])[0]
+
+    threshold = settings.similarity_threshold if similarity_threshold is None else similarity_threshold
+    matches: list[dict] = []
+    for text, meta, dist in zip(docs, metas, distances):
+        # Normalized vectors use squared L2 distance: cos_sim = 1 - (dist / 2)
+        similarity = 1.0 - (float(dist) / 2.0)
+        if similarity >= threshold:
+            matches.append(
+                {
+                    "text": text,
+                    "document_name": meta["document_name"],
+                    "page": int(meta["page"]),
+                    "similarity": similarity,
+                }
+            )
+
+    return matches
