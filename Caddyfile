@@ -1,0 +1,15 @@
+{$DOMAIN} {
+    @not_local not host localhost
+    header @not_local Strict-Transport-Security "max-age=31536000; includeSubDomains"
+
+    header {
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        Permissions-Policy "geolocation=(), microphone=(), camera=()"
+        Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+        -Server
+    }
+
+    reverse_proxy frontend:80
+}

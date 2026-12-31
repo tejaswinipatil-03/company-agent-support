@@ -7,7 +7,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy import text
 
 from app.auth import ensure_leave_balances, seed_first_admin
-from app.config import settings
+from app.config import settings, validate_production_secrets
 from app.database import Base, SessionLocal, engine
 from app.routers.approvals_router import router as approvals_router
 from app.routers.auth_router import router as auth_router
@@ -18,7 +18,8 @@ from app.routers.support_router import router as support_router
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    """Create tables and seed the first admin on startup."""
+    """Validate production secrets, create tables, and seed admin/balances on startup."""
+    validate_production_secrets()
     Base.metadata.create_all(bind=engine)
     db = SessionLocal()
     try:
@@ -29,10 +30,14 @@ async def lifespan(_: FastAPI):
     yield
 
 
+is_prod = settings.app_env.lower() == "production"
 app = FastAPI(
     title="Enterprise Support AI Agent",
     version="0.2.0",
     root_path=settings.root_path,
+    docs_url=None if is_prod else "/docs",
+    redoc_url=None if is_prod else "/redoc",
+    openapi_url=None if is_prod else "/openapi.json",
     lifespan=lifespan,
 )
 
