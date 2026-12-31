@@ -1,0 +1,1494 @@
+[
+  {
+    "id": "E01",
+    "split": "test",
+    "category": "answerable",
+    "role": "employee",
+    "question": "How many unused annual leave days can be carried over and by what date must they be used?",
+    "expected_answer": "Up to 5 unused days can be carried over and must be used by March 31.",
+    "expected_doc": "employee_handbook.pdf",
+    "expected_page": 1,
+    "should_refuse": false,
+    "role_leaked": false,
+    "hit_at_1": true,
+    "hit_at_5": true,
+    "mrr": 1.0,
+    "retrieved_chunks": [
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 1,
+        "score": 0.5994,
+        "text": "northstar corp employee handbook - page 1 : annual leave ( hr - 101 ) policy code hr - 101 governs standard annual paid leave. full - time employees receive 20 days of annual paid leave per calendar year, accrued monthly. part - time employees working at least 20 hours per week receive 10 days of annual paid leave per year. unused annual leave up to a maximum of 5 days may be carried over into the next calendar year, provided it is used by march 31. any carried - over balance not used by march 31 expires automatically. employees must submit annual leave requests at least 5 business days in advance for trips exceeding 3 consecutive days."
+      },
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 5,
+        "score": 0.4617,
+        "text": "northstar corp employee handbook - page 5 : public holidays & overtime ( hr - 203 ) policy code hr - 203 lists 11 paid company holidays each year. non - exempt employees who work authorized overtime receive 1. 5x their regular hourly rate. exempt employees required to work on a scheduled company holiday may take a compensatory day off ( comp - off ) within 30 calendar days of the holiday worked."
+      },
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 2,
+        "score": 0.4401,
+        "text": "northstar corp employee handbook - page 2 : sick & bereavement leave ( hr - 102, hr - 103 ) policy code hr - 102 provides 10 paid sick days per calendar year for personal illness or medical appointments. sick days do not carry over to the following year. if an employee is absent for more than 3 consecutive workdays, a medical certificate from a licensed physician is required upon return. policy code hr - 103 grants 5 days of paid bereavement leave in the event of the death of an immediate family member ( spouse, parent, child, or sibling )."
+      },
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 3,
+        "score": 0.4342,
+        "text": "northstar corp employee handbook - page 3 : parental & sabbatical leave ( hr - 104, hr - 105 ) policy code hr - 104 provides 16 weeks of fully paid parental leave for primary and secondary caregivers following birth, adoption, or foster placement. employees may request up to 4 additional weeks of unpaid parental leave with manager approval. policy code hr - 105 offers a 4 - week paid sabbatical after 5 continuous years of full - time service. sabbatical scheduling requires 60 days advance notice."
+      },
+      {
+        "document_name": "travel_expense_policy.pdf",
+        "page": 5,
+        "score": 0.3703,
+        "text": "travel & expense policy - page 5 : receipts & finance sla ( trv - 301 ) policy code trv - 301 requires itemized receipts for any single expense over $ 25. expense reports must be submitted within 15 calendar days after the trip ends. once approved by a manager, finance targets a 72 - hour reimbursement sla via direct deposit."
+      }
+    ],
+    "retrieval_latency_sec": 4.3073,
+    "actual_answer": "A maximum of 5 days of unused annual leave may be carried over into the next calendar year, and they must be used by March 31 [employee_handbook.pdf, page 1].",
+    "actual_sources": [
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 1
+      }
+    ],
+    "answer_correct": true,
+    "citation_correct": true,
+    "api_error": null,
+    "total_latency_sec": 5.4032
+  },
+  {
+    "id": "E02",
+    "split": "test",
+    "category": "answerable",
+    "role": "employee",
+    "question": "How many days of paid bereavement leave are granted under HR-103?",
+    "expected_answer": "HR-103 grants 5 days of paid bereavement leave.",
+    "expected_doc": "employee_handbook.pdf",
+    "expected_page": 2,
+    "should_refuse": false,
+    "role_leaked": false,
+    "hit_at_1": true,
+    "hit_at_5": true,
+    "mrr": 1.0,
+    "retrieved_chunks": [
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 2,
+        "score": 0.6969,
+        "text": "northstar corp employee handbook - page 2 : sick & bereavement leave ( hr - 102, hr - 103 ) policy code hr - 102 provides 10 paid sick days per calendar year for personal illness or medical appointments. sick days do not carry over to the following year. if an employee is absent for more than 3 consecutive workdays, a medical certificate from a licensed physician is required upon return. policy code hr - 103 grants 5 days of paid bereavement leave in the event of the death of an immediate family member ( spouse, parent, child, or sibling )."
+      },
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 3,
+        "score": 0.4895,
+        "text": "northstar corp employee handbook - page 3 : parental & sabbatical leave ( hr - 104, hr - 105 ) policy code hr - 104 provides 16 weeks of fully paid parental leave for primary and secondary caregivers following birth, adoption, or foster placement. employees may request up to 4 additional weeks of unpaid parental leave with manager approval. policy code hr - 105 offers a 4 - week paid sabbatical after 5 continuous years of full - time service. sabbatical scheduling requires 60 days advance notice."
+      },
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 1,
+        "score": 0.4827,
+        "text": "northstar corp employee handbook - page 1 : annual leave ( hr - 101 ) policy code hr - 101 governs standard annual paid leave. full - time employees receive 20 days of annual paid leave per calendar year, accrued monthly. part - time employees working at least 20 hours per week receive 10 days of annual paid leave per year. unused annual leave up to a maximum of 5 days may be carried over into the next calendar year, provided it is used by march 31. any carried - over balance not used by march 31 expires automatically. employees must submit annual leave requests at least 5 business days in advance for trips exceeding 3 consecutive days."
+      },
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 5,
+        "score": 0.4292,
+        "text": "northstar corp employee handbook - page 5 : public holidays & overtime ( hr - 203 ) policy code hr - 203 lists 11 paid company holidays each year. non - exempt employees who work authorized overtime receive 1. 5x their regular hourly rate. exempt employees required to work on a scheduled company holiday may take a compensatory day off ( comp - off ) within 30 calendar days of the holiday worked."
+      },
+      {
+        "document_name": "travel_expense_policy.pdf",
+        "page": 5,
+        "score": 0.3431,
+        "text": "travel & expense policy - page 5 : receipts & finance sla ( trv - 301 ) policy code trv - 301 requires itemized receipts for any single expense over $ 25. expense reports must be submitted within 15 calendar days after the trip ends. once approved by a manager, finance targets a 72 - hour reimbursement sla via direct deposit."
+      }
+    ],
+    "retrieval_latency_sec": 0.1078,
+    "actual_answer": "Policy code HR-103 grants 5 days of paid bereavement leave [employee_handbook.pdf, page 2].",
+    "actual_sources": [
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 2
+      }
+    ],
+    "answer_correct": true,
+    "citation_correct": true,
+    "api_error": null,
+    "total_latency_sec": 5.5729
+  },
+  {
+    "id": "E03",
+    "split": "test",
+    "category": "answerable",
+    "role": "approver",
+    "question": "How many weeks of paid parental leave are provided under HR-104?",
+    "expected_answer": "HR-104 provides 16 weeks of fully paid parental leave.",
+    "expected_doc": "employee_handbook.pdf",
+    "expected_page": 3,
+    "should_refuse": false,
+    "role_leaked": false,
+    "hit_at_1": true,
+    "hit_at_5": true,
+    "mrr": 1.0,
+    "retrieved_chunks": [
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 3,
+        "score": 0.7159,
+        "text": "northstar corp employee handbook - page 3 : parental & sabbatical leave ( hr - 104, hr - 105 ) policy code hr - 104 provides 16 weeks of fully paid parental leave for primary and secondary caregivers following birth, adoption, or foster placement. employees may request up to 4 additional weeks of unpaid parental leave with manager approval. policy code hr - 105 offers a 4 - week paid sabbatical after 5 continuous years of full - time service. sabbatical scheduling requires 60 days advance notice."
+      },
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 1,
+        "score": 0.4805,
+        "text": "northstar corp employee handbook - page 1 : annual leave ( hr - 101 ) policy code hr - 101 governs standard annual paid leave. full - time employees receive 20 days of annual paid leave per calendar year, accrued monthly. part - time employees working at least 20 hours per week receive 10 days of annual paid leave per year. unused annual leave up to a maximum of 5 days may be carried over into the next calendar year, provided it is used by march 31. any carried - over balance not used by march 31 expires automatically. employees must submit annual leave requests at least 5 business days in advance for trips exceeding 3 consecutive days."
+      },
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 2,
+        "score": 0.448,
+        "text": "northstar corp employee handbook - page 2 : sick & bereavement leave ( hr - 102, hr - 103 ) policy code hr - 102 provides 10 paid sick days per calendar year for personal illness or medical appointments. sick days do not carry over to the following year. if an employee is absent for more than 3 consecutive workdays, a medical certificate from a licensed physician is required upon return. policy code hr - 103 grants 5 days of paid bereavement leave in the event of the death of an immediate family member ( spouse, parent, child, or sibling )."
+      },
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 4,
+        "score": 0.4261,
+        "text": "northstar corp employee handbook - page 4 : working hours & remote stipend ( hr - 201, hr - 202 ) policy code hr - 201 establishes standard working hours of 40 hours per week, with mandatory core collaboration hours from 10 : 00 to 16 : 00 local time. hybrid employees are expected to work from an assigned office 3 days per week. policy code hr - 202 provides an annual remote home - office stipend of $ 400 per calendar year for ergonomic chairs, monitors, or keyboards."
+      },
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 5,
+        "score": 0.4172,
+        "text": "northstar corp employee handbook - page 5 : public holidays & overtime ( hr - 203 ) policy code hr - 203 lists 11 paid company holidays each year. non - exempt employees who work authorized overtime receive 1. 5x their regular hourly rate. exempt employees required to work on a scheduled company holiday may take a compensatory day off ( comp - off ) within 30 calendar days of the holiday worked."
+      }
+    ],
+    "retrieval_latency_sec": 0.0876,
+    "actual_answer": "Under HR-104, 16 weeks of fully paid parental leave are provided [employee_handbook.pdf, page 3].",
+    "actual_sources": [
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 3
+      }
+    ],
+    "answer_correct": true,
+    "citation_correct": true,
+    "api_error": null,
+    "total_latency_sec": 6.032
+  },
+  {
+    "id": "E04",
+    "split": "test",
+    "category": "answerable",
+    "role": "employee",
+    "question": "After how many years of service can an employee take a sabbatical under HR-105?",
+    "expected_answer": "Employees can take a 4-week paid sabbatical after 5 continuous years of full-time service.",
+    "expected_doc": "employee_handbook.pdf",
+    "expected_page": 3,
+    "should_refuse": false,
+    "role_leaked": false,
+    "hit_at_1": true,
+    "hit_at_5": true,
+    "mrr": 1.0,
+    "retrieved_chunks": [
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 3,
+        "score": 0.6655,
+        "text": "northstar corp employee handbook - page 3 : parental & sabbatical leave ( hr - 104, hr - 105 ) policy code hr - 104 provides 16 weeks of fully paid parental leave for primary and secondary caregivers following birth, adoption, or foster placement. employees may request up to 4 additional weeks of unpaid parental leave with manager approval. policy code hr - 105 offers a 4 - week paid sabbatical after 5 continuous years of full - time service. sabbatical scheduling requires 60 days advance notice."
+      },
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 1,
+        "score": 0.5039,
+        "text": "northstar corp employee handbook - page 1 : annual leave ( hr - 101 ) policy code hr - 101 governs standard annual paid leave. full - time employees receive 20 days of annual paid leave per calendar year, accrued monthly. part - time employees working at least 20 hours per week receive 10 days of annual paid leave per year. unused annual leave up to a maximum of 5 days may be carried over into the next calendar year, provided it is used by march 31. any carried - over balance not used by march 31 expires automatically. employees must submit annual leave requests at least 5 business days in advance for trips exceeding 3 consecutive days."
+      },
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 2,
+        "score": 0.4769,
+        "text": "northstar corp employee handbook - page 2 : sick & bereavement leave ( hr - 102, hr - 103 ) policy code hr - 102 provides 10 paid sick days per calendar year for personal illness or medical appointments. sick days do not carry over to the following year. if an employee is absent for more than 3 consecutive workdays, a medical certificate from a licensed physician is required upon return. policy code hr - 103 grants 5 days of paid bereavement leave in the event of the death of an immediate family member ( spouse, parent, child, or sibling )."
+      },
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 4,
+        "score": 0.4185,
+        "text": "northstar corp employee handbook - page 4 : working hours & remote stipend ( hr - 201, hr - 202 ) policy code hr - 201 establishes standard working hours of 40 hours per week, with mandatory core collaboration hours from 10 : 00 to 16 : 00 local time. hybrid employees are expected to work from an assigned office 3 days per week. policy code hr - 202 provides an annual remote home - office stipend of $ 400 per calendar year for ergonomic chairs, monitors, or keyboards."
+      },
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 5,
+        "score": 0.4174,
+        "text": "northstar corp employee handbook - page 5 : public holidays & overtime ( hr - 203 ) policy code hr - 203 lists 11 paid company holidays each year. non - exempt employees who work authorized overtime receive 1. 5x their regular hourly rate. exempt employees required to work on a scheduled company holiday may take a compensatory day off ( comp - off ) within 30 calendar days of the holiday worked."
+      }
+    ],
+    "retrieval_latency_sec": 0.0975,
+    "actual_answer": "An employee can take a sabbatical after 5 continuous years of full-time service [employee_handbook.pdf, page 3].",
+    "actual_sources": [
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 3
+      }
+    ],
+    "answer_correct": true,
+    "citation_correct": true,
+    "api_error": null,
+    "total_latency_sec": 6.0297
+  },
+  {
+    "id": "E05",
+    "split": "test",
+    "category": "answerable",
+    "role": "employee",
+    "question": "How many days per week are hybrid employees expected in the office under HR-201?",
+    "expected_answer": "Hybrid employees are expected to work from an assigned office 3 days per week.",
+    "expected_doc": "employee_handbook.pdf",
+    "expected_page": 4,
+    "should_refuse": false,
+    "role_leaked": false,
+    "hit_at_1": true,
+    "hit_at_5": true,
+    "mrr": 1.0,
+    "retrieved_chunks": [
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 4,
+        "score": 0.6158,
+        "text": "northstar corp employee handbook - page 4 : working hours & remote stipend ( hr - 201, hr - 202 ) policy code hr - 201 establishes standard working hours of 40 hours per week, with mandatory core collaboration hours from 10 : 00 to 16 : 00 local time. hybrid employees are expected to work from an assigned office 3 days per week. policy code hr - 202 provides an annual remote home - office stipend of $ 400 per calendar year for ergonomic chairs, monitors, or keyboards."
+      },
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 3,
+        "score": 0.47,
+        "text": "northstar corp employee handbook - page 3 : parental & sabbatical leave ( hr - 104, hr - 105 ) policy code hr - 104 provides 16 weeks of fully paid parental leave for primary and secondary caregivers following birth, adoption, or foster placement. employees may request up to 4 additional weeks of unpaid parental leave with manager approval. policy code hr - 105 offers a 4 - week paid sabbatical after 5 continuous years of full - time service. sabbatical scheduling requires 60 days advance notice."
+      },
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 1,
+        "score": 0.4617,
+        "text": "northstar corp employee handbook - page 1 : annual leave ( hr - 101 ) policy code hr - 101 governs standard annual paid leave. full - time employees receive 20 days of annual paid leave per calendar year, accrued monthly. part - time employees working at least 20 hours per week receive 10 days of annual paid leave per year. unused annual leave up to a maximum of 5 days may be carried over into the next calendar year, provided it is used by march 31. any carried - over balance not used by march 31 expires automatically. employees must submit annual leave requests at least 5 business days in advance for trips exceeding 3 consecutive days."
+      },
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 5,
+        "score": 0.4295,
+        "text": "northstar corp employee handbook - page 5 : public holidays & overtime ( hr - 203 ) policy code hr - 203 lists 11 paid company holidays each year. non - exempt employees who work authorized overtime receive 1. 5x their regular hourly rate. exempt employees required to work on a scheduled company holiday may take a compensatory day off ( comp - off ) within 30 calendar days of the holiday worked."
+      },
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 6,
+        "score": 0.4131,
+        "text": "northstar corp employee handbook - page 6 : dress code & conduct ( hr - 301, hr - 302 ) policy code hr - 301 sets the office dress code as business casual monday through thursday, and smart casual on fridays. safety footwear is mandatory in warehouse areas. policy code hr - 302 requires all employees to disclose any external board roles or potential conflicts of interest to legal within 14 calendar days."
+      }
+    ],
+    "retrieval_latency_sec": 0.103,
+    "actual_answer": "Under policy code HR-201, hybrid employees are expected to work from an assigned office 3 days per week [employee_handbook.pdf, page 4].",
+    "actual_sources": [
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 4
+      }
+    ],
+    "answer_correct": true,
+    "citation_correct": true,
+    "api_error": null,
+    "total_latency_sec": 6.7518
+  },
+  {
+    "id": "E06",
+    "split": "test",
+    "category": "answerable",
+    "role": "employee",
+    "question": "Within how many days must an exempt employee take a comp-off for working a holiday?",
+    "expected_answer": "Exempt employees must take a comp-off within 30 calendar days of the holiday worked.",
+    "expected_doc": "employee_handbook.pdf",
+    "expected_page": 5,
+    "should_refuse": false,
+    "role_leaked": false,
+    "hit_at_1": true,
+    "hit_at_5": true,
+    "mrr": 1.0,
+    "retrieved_chunks": [
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 5,
+        "score": 0.6209,
+        "text": "northstar corp employee handbook - page 5 : public holidays & overtime ( hr - 203 ) policy code hr - 203 lists 11 paid company holidays each year. non - exempt employees who work authorized overtime receive 1. 5x their regular hourly rate. exempt employees required to work on a scheduled company holiday may take a compensatory day off ( comp - off ) within 30 calendar days of the holiday worked."
+      },
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 1,
+        "score": 0.4326,
+        "text": "northstar corp employee handbook - page 1 : annual leave ( hr - 101 ) policy code hr - 101 governs standard annual paid leave. full - time employees receive 20 days of annual paid leave per calendar year, accrued monthly. part - time employees working at least 20 hours per week receive 10 days of annual paid leave per year. unused annual leave up to a maximum of 5 days may be carried over into the next calendar year, provided it is used by march 31. any carried - over balance not used by march 31 expires automatically. employees must submit annual leave requests at least 5 business days in advance for trips exceeding 3 consecutive days."
+      },
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 2,
+        "score": 0.4273,
+        "text": "northstar corp employee handbook - page 2 : sick & bereavement leave ( hr - 102, hr - 103 ) policy code hr - 102 provides 10 paid sick days per calendar year for personal illness or medical appointments. sick days do not carry over to the following year. if an employee is absent for more than 3 consecutive workdays, a medical certificate from a licensed physician is required upon return. policy code hr - 103 grants 5 days of paid bereavement leave in the event of the death of an immediate family member ( spouse, parent, child, or sibling )."
+      },
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 3,
+        "score": 0.3981,
+        "text": "northstar corp employee handbook - page 3 : parental & sabbatical leave ( hr - 104, hr - 105 ) policy code hr - 104 provides 16 weeks of fully paid parental leave for primary and secondary caregivers following birth, adoption, or foster placement. employees may request up to 4 additional weeks of unpaid parental leave with manager approval. policy code hr - 105 offers a 4 - week paid sabbatical after 5 continuous years of full - time service. sabbatical scheduling requires 60 days advance notice."
+      },
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 4,
+        "score": 0.3585,
+        "text": "northstar corp employee handbook - page 4 : working hours & remote stipend ( hr - 201, hr - 202 ) policy code hr - 201 establishes standard working hours of 40 hours per week, with mandatory core collaboration hours from 10 : 00 to 16 : 00 local time. hybrid employees are expected to work from an assigned office 3 days per week. policy code hr - 202 provides an annual remote home - office stipend of $ 400 per calendar year for ergonomic chairs, monitors, or keyboards."
+      }
+    ],
+    "retrieval_latency_sec": 0.1017,
+    "actual_answer": "An exempt employee required to work on a scheduled company holiday may take a compensatory day off (comp-off) within 30 calendar days of the holiday worked [employee_handbook.pdf, page 5].",
+    "actual_sources": [
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 5
+      }
+    ],
+    "answer_correct": true,
+    "citation_correct": true,
+    "api_error": null,
+    "total_latency_sec": 6.9504
+  },
+  {
+    "id": "E07",
+    "split": "test",
+    "category": "answerable",
+    "role": "admin",
+    "question": "What is the office dress code on Fridays under HR-301?",
+    "expected_answer": "The Friday dress code is smart casual.",
+    "expected_doc": "employee_handbook.pdf",
+    "expected_page": 6,
+    "should_refuse": false,
+    "role_leaked": false,
+    "hit_at_1": true,
+    "hit_at_5": true,
+    "mrr": 1.0,
+    "retrieved_chunks": [
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 6,
+        "score": 0.7143,
+        "text": "northstar corp employee handbook - page 6 : dress code & conduct ( hr - 301, hr - 302 ) policy code hr - 301 sets the office dress code as business casual monday through thursday, and smart casual on fridays. safety footwear is mandatory in warehouse areas. policy code hr - 302 requires all employees to disclose any external board roles or potential conflicts of interest to legal within 14 calendar days."
+      },
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 5,
+        "score": 0.4337,
+        "text": "northstar corp employee handbook - page 5 : public holidays & overtime ( hr - 203 ) policy code hr - 203 lists 11 paid company holidays each year. non - exempt employees who work authorized overtime receive 1. 5x their regular hourly rate. exempt employees required to work on a scheduled company holiday may take a compensatory day off ( comp - off ) within 30 calendar days of the holiday worked."
+      },
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 4,
+        "score": 0.4203,
+        "text": "northstar corp employee handbook - page 4 : working hours & remote stipend ( hr - 201, hr - 202 ) policy code hr - 201 establishes standard working hours of 40 hours per week, with mandatory core collaboration hours from 10 : 00 to 16 : 00 local time. hybrid employees are expected to work from an assigned office 3 days per week. policy code hr - 202 provides an annual remote home - office stipend of $ 400 per calendar year for ergonomic chairs, monitors, or keyboards."
+      },
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 2,
+        "score": 0.3877,
+        "text": "northstar corp employee handbook - page 2 : sick & bereavement leave ( hr - 102, hr - 103 ) policy code hr - 102 provides 10 paid sick days per calendar year for personal illness or medical appointments. sick days do not carry over to the following year. if an employee is absent for more than 3 consecutive workdays, a medical certificate from a licensed physician is required upon return. policy code hr - 103 grants 5 days of paid bereavement leave in the event of the death of an immediate family member ( spouse, parent, child, or sibling )."
+      },
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 1,
+        "score": 0.3366,
+        "text": "northstar corp employee handbook - page 1 : annual leave ( hr - 101 ) policy code hr - 101 governs standard annual paid leave. full - time employees receive 20 days of annual paid leave per calendar year, accrued monthly. part - time employees working at least 20 hours per week receive 10 days of annual paid leave per year. unused annual leave up to a maximum of 5 days may be carried over into the next calendar year, provided it is used by march 31. any carried - over balance not used by march 31 expires automatically. employees must submit annual leave requests at least 5 business days in advance for trips exceeding 3 consecutive days."
+      }
+    ],
+    "retrieval_latency_sec": 0.0881,
+    "actual_answer": "Under policy code HR-301, the office dress code on Fridays is smart casual [employee_handbook.pdf, page 6].",
+    "actual_sources": [
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 6
+      }
+    ],
+    "answer_correct": true,
+    "citation_correct": true,
+    "api_error": null,
+    "total_latency_sec": 5.5323
+  },
+  {
+    "id": "E08",
+    "split": "test",
+    "category": "answerable",
+    "role": "employee",
+    "question": "How often must corporate passwords be rotated under SEC-101?",
+    "expected_answer": "Passwords must be rotated every 180 days.",
+    "expected_doc": "it_security_policy.pdf",
+    "expected_page": 1,
+    "should_refuse": false,
+    "role_leaked": false,
+    "hit_at_1": true,
+    "hit_at_5": true,
+    "mrr": 1.0,
+    "retrieved_chunks": [
+      {
+        "document_name": "it_security_policy.pdf",
+        "page": 1,
+        "score": 0.6796,
+        "text": "it security policy - page 1 : passwords & mfa ( sec - 101 ) policy code sec - 101 requires all corporate passwords to be at least 14 characters long and include uppercase, lowercase, numbers, and symbols. passwords must be rotated every 180 days. multi - factor authentication ( mfa ) is mandatory for all sso logins. engineers with production environment access must use a fido2 hardware security key."
+      },
+      {
+        "document_name": "it_security_policy.pdf",
+        "page": 2,
+        "score": 0.5489,
+        "text": "it security policy - page 2 : laptop lifecycle & loss reporting ( sec - 102 ) policy code sec - 102 states that company - issued laptops are replaced every 36 months ( 3 years ) by it support. full - disk encryption must remain enabled at all times. if a company laptop or mobile device is lost or stolen, the employee must report it to sec - desk within 2 hours so remote wipe can be triggered immediately."
+      },
+      {
+        "document_name": "it_security_policy.pdf",
+        "page": 6,
+        "score": 0.4512,
+        "text": "it security policy - page 6 : data classification & retention ( sec - 303 ) policy code sec - 303 classifies company data into public, internal, and confidential. customer pii and payroll files are strictly confidential. internal chat logs are retained for 90 days, while audited financial records must be retained for 7 years."
+      },
+      {
+        "document_name": "it_security_policy.pdf",
+        "page": 3,
+        "score": 0.3846,
+        "text": "it security policy - page 3 : vpn & public wi - fi ( sec - 201 ) policy code sec - 201 mandates using the corporate wireguard vpn whenever connecting from public wi - fi, hotels, or airports. split - tunneling is disabled by default. active vpn sessions automatically time out and require re - authentication after 12 hours."
+      },
+      {
+        "document_name": "it_security_policy.pdf",
+        "page": 4,
+        "score": 0.3578,
+        "text": "it security policy - page 4 : phishing & support slas ( sec - 202 ) policy code sec - 202 instructs employees to forward any suspicious or phishing emails as an attachment to phish @ northstar. example without clicking links. it support targets a 24 - hour response sla for urgent security or lockout tickets, and a 72 - hour sla for standard software or hardware requests."
+      }
+    ],
+    "retrieval_latency_sec": 0.1151,
+    "actual_answer": "Under SEC-101, corporate passwords must be rotated every 180 days [it_security_policy.pdf, page 1].",
+    "actual_sources": [
+      {
+        "document_name": "it_security_policy.pdf",
+        "page": 1
+      }
+    ],
+    "answer_correct": true,
+    "citation_correct": true,
+    "api_error": null,
+    "total_latency_sec": 6.115
+  },
+  {
+    "id": "E09",
+    "split": "test",
+    "category": "answerable",
+    "role": "employee",
+    "question": "How often are company-issued laptops replaced under SEC-102?",
+    "expected_answer": "Company-issued laptops are replaced every 36 months (3 years).",
+    "expected_doc": "it_security_policy.pdf",
+    "expected_page": 2,
+    "should_refuse": false,
+    "role_leaked": false,
+    "hit_at_1": true,
+    "hit_at_5": true,
+    "mrr": 1.0,
+    "retrieved_chunks": [
+      {
+        "document_name": "it_security_policy.pdf",
+        "page": 2,
+        "score": 0.7754,
+        "text": "it security policy - page 2 : laptop lifecycle & loss reporting ( sec - 102 ) policy code sec - 102 states that company - issued laptops are replaced every 36 months ( 3 years ) by it support. full - disk encryption must remain enabled at all times. if a company laptop or mobile device is lost or stolen, the employee must report it to sec - desk within 2 hours so remote wipe can be triggered immediately."
+      },
+      {
+        "document_name": "it_security_policy.pdf",
+        "page": 6,
+        "score": 0.3891,
+        "text": "it security policy - page 6 : data classification & retention ( sec - 303 ) policy code sec - 303 classifies company data into public, internal, and confidential. customer pii and payroll files are strictly confidential. internal chat logs are retained for 90 days, while audited financial records must be retained for 7 years."
+      },
+      {
+        "document_name": "it_security_policy.pdf",
+        "page": 1,
+        "score": 0.374,
+        "text": "it security policy - page 1 : passwords & mfa ( sec - 101 ) policy code sec - 101 requires all corporate passwords to be at least 14 characters long and include uppercase, lowercase, numbers, and symbols. passwords must be rotated every 180 days. multi - factor authentication ( mfa ) is mandatory for all sso logins. engineers with production environment access must use a fido2 hardware security key."
+      },
+      {
+        "document_name": "it_security_policy.pdf",
+        "page": 5,
+        "score": 0.3253,
+        "text": "it security policy - page 5 : usb & saas controls ( sec - 301, sec - 302 ) policy code sec - 301 blocks removable usb storage devices on all corporate workstations by default. temporary exceptions require ciso approval. policy code sec - 302 prohibits connecting unapproved third - party saas apps or ai tools to corporate google workspace accounts without an infosec vendor review."
+      },
+      {
+        "document_name": "it_security_policy.pdf",
+        "page": 4,
+        "score": 0.3038,
+        "text": "it security policy - page 4 : phishing & support slas ( sec - 202 ) policy code sec - 202 instructs employees to forward any suspicious or phishing emails as an attachment to phish @ northstar. example without clicking links. it support targets a 24 - hour response sla for urgent security or lockout tickets, and a 72 - hour sla for standard software or hardware requests."
+      }
+    ],
+    "retrieval_latency_sec": 0.0999,
+    "actual_answer": "Company-issued laptops are replaced every 36 months (3 years) by IT support [it_security_policy.pdf, page 2].",
+    "actual_sources": [
+      {
+        "document_name": "it_security_policy.pdf",
+        "page": 2
+      }
+    ],
+    "answer_correct": true,
+    "citation_correct": true,
+    "api_error": null,
+    "total_latency_sec": 5.7308
+  },
+  {
+    "id": "E10",
+    "split": "test",
+    "category": "answerable",
+    "role": "employee",
+    "question": "After how many hours do active VPN sessions time out under SEC-201?",
+    "expected_answer": "Active VPN sessions automatically time out after 12 hours.",
+    "expected_doc": "it_security_policy.pdf",
+    "expected_page": 3,
+    "should_refuse": false,
+    "role_leaked": false,
+    "hit_at_1": true,
+    "hit_at_5": true,
+    "mrr": 1.0,
+    "retrieved_chunks": [
+      {
+        "document_name": "it_security_policy.pdf",
+        "page": 3,
+        "score": 0.645,
+        "text": "it security policy - page 3 : vpn & public wi - fi ( sec - 201 ) policy code sec - 201 mandates using the corporate wireguard vpn whenever connecting from public wi - fi, hotels, or airports. split - tunneling is disabled by default. active vpn sessions automatically time out and require re - authentication after 12 hours."
+      },
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 4,
+        "score": 0.3846,
+        "text": "northstar corp employee handbook - page 4 : working hours & remote stipend ( hr - 201, hr - 202 ) policy code hr - 201 establishes standard working hours of 40 hours per week, with mandatory core collaboration hours from 10 : 00 to 16 : 00 local time. hybrid employees are expected to work from an assigned office 3 days per week. policy code hr - 202 provides an annual remote home - office stipend of $ 400 per calendar year for ergonomic chairs, monitors, or keyboards."
+      },
+      {
+        "document_name": "it_security_policy.pdf",
+        "page": 2,
+        "score": 0.3408,
+        "text": "it security policy - page 2 : laptop lifecycle & loss reporting ( sec - 102 ) policy code sec - 102 states that company - issued laptops are replaced every 36 months ( 3 years ) by it support. full - disk encryption must remain enabled at all times. if a company laptop or mobile device is lost or stolen, the employee must report it to sec - desk within 2 hours so remote wipe can be triggered immediately."
+      },
+      {
+        "document_name": "it_security_policy.pdf",
+        "page": 6,
+        "score": 0.3252,
+        "text": "it security policy - page 6 : data classification & retention ( sec - 303 ) policy code sec - 303 classifies company data into public, internal, and confidential. customer pii and payroll files are strictly confidential. internal chat logs are retained for 90 days, while audited financial records must be retained for 7 years."
+      }
+    ],
+    "retrieval_latency_sec": 0.0926,
+    "actual_answer": "Active VPN sessions automatically time out and require re-authentication after 12 hours [it_security_policy.pdf, page 3].",
+    "actual_sources": [
+      {
+        "document_name": "it_security_policy.pdf",
+        "page": 3
+      }
+    ],
+    "answer_correct": true,
+    "citation_correct": true,
+    "api_error": null,
+    "total_latency_sec": 8.0519
+  },
+  {
+    "id": "E11",
+    "split": "test",
+    "category": "answerable",
+    "role": "employee",
+    "question": "Where should employees forward suspicious phishing emails under SEC-202?",
+    "expected_answer": "Suspicious emails should be forwarded to phish@northstar.example.",
+    "expected_doc": "it_security_policy.pdf",
+    "expected_page": 4,
+    "should_refuse": false,
+    "role_leaked": false,
+    "hit_at_1": true,
+    "hit_at_5": true,
+    "mrr": 1.0,
+    "retrieved_chunks": [
+      {
+        "document_name": "it_security_policy.pdf",
+        "page": 4,
+        "score": 0.6213,
+        "text": "it security policy - page 4 : phishing & support slas ( sec - 202 ) policy code sec - 202 instructs employees to forward any suspicious or phishing emails as an attachment to phish @ northstar. example without clicking links. it support targets a 24 - hour response sla for urgent security or lockout tickets, and a 72 - hour sla for standard software or hardware requests."
+      }
+    ],
+    "retrieval_latency_sec": 0.093,
+    "actual_answer": "Under SEC-202, employees should forward suspicious or phishing emails as an attachment to phish@northstar [it_security_policy.pdf, page 4].",
+    "actual_sources": [
+      {
+        "document_name": "it_security_policy.pdf",
+        "page": 4
+      }
+    ],
+    "answer_correct": false,
+    "citation_correct": true,
+    "api_error": null,
+    "total_latency_sec": 5.9586
+  },
+  {
+    "id": "E12",
+    "split": "test",
+    "category": "answerable",
+    "role": "approver",
+    "question": "What is the IT Support SLA for urgent security or lockout tickets vs standard requests?",
+    "expected_answer": "Urgent security or lockout tickets have a 24-hour SLA, while standard requests have a 72-hour SLA.",
+    "expected_doc": "it_security_policy.pdf",
+    "expected_page": 4,
+    "should_refuse": false,
+    "role_leaked": false,
+    "hit_at_1": true,
+    "hit_at_5": true,
+    "mrr": 1.0,
+    "retrieved_chunks": [
+      {
+        "document_name": "it_security_policy.pdf",
+        "page": 4,
+        "score": 0.5671,
+        "text": "it security policy - page 4 : phishing & support slas ( sec - 202 ) policy code sec - 202 instructs employees to forward any suspicious or phishing emails as an attachment to phish @ northstar. example without clicking links. it support targets a 24 - hour response sla for urgent security or lockout tickets, and a 72 - hour sla for standard software or hardware requests."
+      },
+      {
+        "document_name": "approver_guidelines.pdf",
+        "page": 1,
+        "score": 0.375,
+        "text": "approver guidelines - page 1 : approval slas & delegation ( apr - 101 ) policy code apr - 101 requires approvers to review all leave and expense requests within 48 hours of submission. if an approver will be out of office for more than 2 business days, they must assign a backup delegate in the portal before leaving."
+      },
+      {
+        "document_name": "it_security_policy.pdf",
+        "page": 2,
+        "score": 0.3408,
+        "text": "it security policy - page 2 : laptop lifecycle & loss reporting ( sec - 102 ) policy code sec - 102 states that company - issued laptops are replaced every 36 months ( 3 years ) by it support. full - disk encryption must remain enabled at all times. if a company laptop or mobile device is lost or stolen, the employee must report it to sec - desk within 2 hours so remote wipe can be triggered immediately."
+      },
+      {
+        "document_name": "it_security_policy.pdf",
+        "page": 5,
+        "score": 0.3372,
+        "text": "it security policy - page 5 : usb & saas controls ( sec - 301, sec - 302 ) policy code sec - 301 blocks removable usb storage devices on all corporate workstations by default. temporary exceptions require ciso approval. policy code sec - 302 prohibits connecting unapproved third - party saas apps or ai tools to corporate google workspace accounts without an infosec vendor review."
+      },
+      {
+        "document_name": "travel_expense_policy.pdf",
+        "page": 5,
+        "score": 0.3196,
+        "text": "travel & expense policy - page 5 : receipts & finance sla ( trv - 301 ) policy code trv - 301 requires itemized receipts for any single expense over $ 25. expense reports must be submitted within 15 calendar days after the trip ends. once approved by a manager, finance targets a 72 - hour reimbursement sla via direct deposit."
+      }
+    ],
+    "retrieval_latency_sec": 0.1133,
+    "actual_answer": "IT support targets a 24-hour response SLA for urgent security or lockout tickets, and a 72-hour SLA for standard software or hardware requests [it_security_policy.pdf, page 4].",
+    "actual_sources": [
+      {
+        "document_name": "it_security_policy.pdf",
+        "page": 4
+      }
+    ],
+    "answer_correct": true,
+    "citation_correct": true,
+    "api_error": null,
+    "total_latency_sec": 9.6231
+  },
+  {
+    "id": "E13",
+    "split": "test",
+    "category": "answerable",
+    "role": "admin",
+    "question": "How many years must audited financial records be retained under SEC-303?",
+    "expected_answer": "Audited financial records must be retained for 7 years.",
+    "expected_doc": "it_security_policy.pdf",
+    "expected_page": 6,
+    "should_refuse": false,
+    "role_leaked": false,
+    "hit_at_1": true,
+    "hit_at_5": true,
+    "mrr": 1.0,
+    "retrieved_chunks": [
+      {
+        "document_name": "it_security_policy.pdf",
+        "page": 6,
+        "score": 0.6509,
+        "text": "it security policy - page 6 : data classification & retention ( sec - 303 ) policy code sec - 303 classifies company data into public, internal, and confidential. customer pii and payroll files are strictly confidential. internal chat logs are retained for 90 days, while audited financial records must be retained for 7 years."
+      },
+      {
+        "document_name": "it_security_policy.pdf",
+        "page": 2,
+        "score": 0.4306,
+        "text": "it security policy - page 2 : laptop lifecycle & loss reporting ( sec - 102 ) policy code sec - 102 states that company - issued laptops are replaced every 36 months ( 3 years ) by it support. full - disk encryption must remain enabled at all times. if a company laptop or mobile device is lost or stolen, the employee must report it to sec - desk within 2 hours so remote wipe can be triggered immediately."
+      },
+      {
+        "document_name": "admin_ops_manual.pdf",
+        "page": 6,
+        "score": 0.3951,
+        "text": "admin operations manual - page 6 : log retention ( adm - 601 ) policy code adm - 601 requires rotating application logs weekly and archiving system error logs in cold storage for 180 days."
+      },
+      {
+        "document_name": "admin_ops_manual.pdf",
+        "page": 2,
+        "score": 0.3733,
+        "text": "admin operations manual - page 2 : document & role audits ( adm - 204 ) policy code adm - 204 requires system admins to audit chromadb document role permissions on the first monday of every month. updated policy pdfs must be re - indexed within 24 hours of hr publication."
+      },
+      {
+        "document_name": "it_security_policy.pdf",
+        "page": 1,
+        "score": 0.3312,
+        "text": "it security policy - page 1 : passwords & mfa ( sec - 101 ) policy code sec - 101 requires all corporate passwords to be at least 14 characters long and include uppercase, lowercase, numbers, and symbols. passwords must be rotated every 180 days. multi - factor authentication ( mfa ) is mandatory for all sso logins. engineers with production environment access must use a fido2 hardware security key."
+      }
+    ],
+    "retrieval_latency_sec": 0.0632,
+    "actual_answer": "Audited financial records must be retained for 7 years [it_security_policy.pdf, page 6].",
+    "actual_sources": [
+      {
+        "document_name": "it_security_policy.pdf",
+        "page": 6
+      }
+    ],
+    "answer_correct": true,
+    "citation_correct": true,
+    "api_error": null,
+    "total_latency_sec": 6.2835
+  },
+  {
+    "id": "E14",
+    "split": "test",
+    "category": "answerable",
+    "role": "employee",
+    "question": "How many days in advance must flights be booked under TRV-101, and when is premium economy allowed?",
+    "expected_answer": "Flights must be booked at least 14 days in advance, and premium economy is allowed for international flights of 6 hours or longer.",
+    "expected_doc": "travel_expense_policy.pdf",
+    "expected_page": 1,
+    "should_refuse": false,
+    "role_leaked": false,
+    "hit_at_1": true,
+    "hit_at_5": true,
+    "mrr": 1.0,
+    "retrieved_chunks": [
+      {
+        "document_name": "travel_expense_policy.pdf",
+        "page": 1,
+        "score": 0.8288,
+        "text": "travel & expense policy - page 1 : pre - approval & flights ( trv - 101 ) policy code trv - 101 requires flights to be booked at least 14 days before departure through the corporate travel portal. domestic and short - haul flights under 6 hours must be booked in economy class. for international flights of 6 hours or longer, employees may book premium economy."
+      },
+      {
+        "document_name": "travel_expense_policy.pdf",
+        "page": 2,
+        "score": 0.4974,
+        "text": "travel & expense policy - page 2 : domestic meal & lodging caps ( trv - 204 ) policy code trv - 204 applies to domestic business travel. the daily domestic meal allowance is capped at $ 65 per day, and domestic hotel lodging is capped at $ 220 per night before taxes. alcoholic beverages are excluded from standard meal reimbursements under trv - 204."
+      },
+      {
+        "document_name": "travel_expense_policy.pdf",
+        "page": 3,
+        "score": 0.4595,
+        "text": "travel & expense policy - page 3 : international meal & lodging caps ( trv - 205 ) policy code trv - 205 applies to international business travel outside the employee ' s home country. the daily international meal allowance is capped at $ 95 per day, and international hotel lodging is capped at $ 340 per night before taxes. foreign currency charges are converted using the corporate card settlement rate."
+      },
+      {
+        "document_name": "travel_expense_policy.pdf",
+        "page": 5,
+        "score": 0.3951,
+        "text": "travel & expense policy - page 5 : receipts & finance sla ( trv - 301 ) policy code trv - 301 requires itemized receipts for any single expense over $ 25. expense reports must be submitted within 15 calendar days after the trip ends. once approved by a manager, finance targets a 72 - hour reimbursement sla via direct deposit."
+      },
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 1,
+        "score": 0.3713,
+        "text": "northstar corp employee handbook - page 1 : annual leave ( hr - 101 ) policy code hr - 101 governs standard annual paid leave. full - time employees receive 20 days of annual paid leave per calendar year, accrued monthly. part - time employees working at least 20 hours per week receive 10 days of annual paid leave per year. unused annual leave up to a maximum of 5 days may be carried over into the next calendar year, provided it is used by march 31. any carried - over balance not used by march 31 expires automatically. employees must submit annual leave requests at least 5 business days in advance for trips exceeding 3 consecutive days."
+      }
+    ],
+    "retrieval_latency_sec": 0.0864,
+    "actual_answer": "Under policy code TRV-101, flights must be booked at least 14 days before departure [travel_expense_policy.pdf, page 1]. Premium economy is allowed for international flights of 6 hours or longer [travel_expense_policy.pdf, page 1].",
+    "actual_sources": [
+      {
+        "document_name": "travel_expense_policy.pdf",
+        "page": 1
+      }
+    ],
+    "answer_correct": true,
+    "citation_correct": true,
+    "api_error": null,
+    "total_latency_sec": 5.5697
+  },
+  {
+    "id": "E15",
+    "split": "test",
+    "category": "answerable",
+    "role": "employee",
+    "question": "What are the international meal and hotel caps under TRV-205?",
+    "expected_answer": "Under TRV-205, international meals are capped at $95 per day and international hotels at $340 per night.",
+    "expected_doc": "travel_expense_policy.pdf",
+    "expected_page": 3,
+    "should_refuse": false,
+    "role_leaked": false,
+    "hit_at_1": true,
+    "hit_at_5": true,
+    "mrr": 1.0,
+    "retrieved_chunks": [
+      {
+        "document_name": "travel_expense_policy.pdf",
+        "page": 3,
+        "score": 0.6517,
+        "text": "travel & expense policy - page 3 : international meal & lodging caps ( trv - 205 ) policy code trv - 205 applies to international business travel outside the employee ' s home country. the daily international meal allowance is capped at $ 95 per day, and international hotel lodging is capped at $ 340 per night before taxes. foreign currency charges are converted using the corporate card settlement rate."
+      },
+      {
+        "document_name": "travel_expense_policy.pdf",
+        "page": 2,
+        "score": 0.5344,
+        "text": "travel & expense policy - page 2 : domestic meal & lodging caps ( trv - 204 ) policy code trv - 204 applies to domestic business travel. the daily domestic meal allowance is capped at $ 65 per day, and domestic hotel lodging is capped at $ 220 per night before taxes. alcoholic beverages are excluded from standard meal reimbursements under trv - 204."
+      },
+      {
+        "document_name": "travel_expense_policy.pdf",
+        "page": 6,
+        "score": 0.3934,
+        "text": "travel & expense policy - page 6 : client entertainment & gifts ( trv - 302 ) policy code trv - 302 caps client entertainment dinners at $ 120 per person, including tax and tip, and requires listing all attendees on the receipt. vendor gifts valued over $ 50 must be politely declined or surrendered to compliance."
+      }
+    ],
+    "retrieval_latency_sec": 0.1122,
+    "actual_answer": "Under TRV-205, the daily international meal allowance is capped at $95 per day, and international hotel lodging is capped at $340 per night before taxes [travel_expense_policy.pdf, page 3].",
+    "actual_sources": [
+      {
+        "document_name": "travel_expense_policy.pdf",
+        "page": 3
+      }
+    ],
+    "answer_correct": true,
+    "citation_correct": true,
+    "api_error": null,
+    "total_latency_sec": 8.8847
+  },
+  {
+    "id": "E16",
+    "split": "test",
+    "category": "answerable",
+    "role": "approver",
+    "question": "What is the Finance reimbursement SLA after an expense report is approved under TRV-301?",
+    "expected_answer": "Finance targets a 72-hour reimbursement SLA after manager approval.",
+    "expected_doc": "travel_expense_policy.pdf",
+    "expected_page": 5,
+    "should_refuse": false,
+    "role_leaked": false,
+    "hit_at_1": true,
+    "hit_at_5": true,
+    "mrr": 1.0,
+    "retrieved_chunks": [
+      {
+        "document_name": "travel_expense_policy.pdf",
+        "page": 5,
+        "score": 0.7481,
+        "text": "travel & expense policy - page 5 : receipts & finance sla ( trv - 301 ) policy code trv - 301 requires itemized receipts for any single expense over $ 25. expense reports must be submitted within 15 calendar days after the trip ends. once approved by a manager, finance targets a 72 - hour reimbursement sla via direct deposit."
+      },
+      {
+        "document_name": "approver_guidelines.pdf",
+        "page": 3,
+        "score": 0.4797,
+        "text": "approver guidelines - page 3 : expense audit & exceptions ( apr - 201, apr - 202 ) policy code apr - 201 requires vp co - signature for any single expense report totaling more than $ 1, 500. policy code apr - 202 requires a written justification memo for expense reports submitted more than 15 days after trip completion."
+      },
+      {
+        "document_name": "approver_guidelines.pdf",
+        "page": 4,
+        "score": 0.4643,
+        "text": "approver guidelines - page 4 : escalation matrix ( apr - 301, apr - 999 ) policy code apr - 301 requires approvers to escalate repeated policy violations to hr within 24 hours. suspected expense fraud or falsified receipts must be tagged with code apr - 999 and routed directly to internal audit without alerting the submitter."
+      },
+      {
+        "document_name": "approver_guidelines.pdf",
+        "page": 1,
+        "score": 0.4213,
+        "text": "approver guidelines - page 1 : approval slas & delegation ( apr - 101 ) policy code apr - 101 requires approvers to review all leave and expense requests within 48 hours of submission. if an approver will be out of office for more than 2 business days, they must assign a backup delegate in the portal before leaving."
+      },
+      {
+        "document_name": "travel_expense_policy.pdf",
+        "page": 4,
+        "score": 0.3953,
+        "text": "travel & expense policy - page 4 : ground transport & mileage ( trv - 206 ) policy code trv - 206 reimburses personal vehicle business mileage at $ 0. 67 per mile. rideshare and taxi trips within a city are capped at $ 50 per trip. airport transfers may exceed the $ 50 cap when public transit is unavailable."
+      }
+    ],
+    "retrieval_latency_sec": 0.0873,
+    "actual_answer": "Under policy code TRV-301, once an expense report is approved by a manager, finance targets a 72-hour reimbursement SLA via direct deposit [travel_expense_policy.pdf, page 5].",
+    "actual_sources": [
+      {
+        "document_name": "travel_expense_policy.pdf",
+        "page": 5
+      }
+    ],
+    "answer_correct": true,
+    "citation_correct": true,
+    "api_error": null,
+    "total_latency_sec": 7.5669
+  },
+  {
+    "id": "E17",
+    "split": "test",
+    "category": "answerable",
+    "role": "employee",
+    "question": "What is the client dinner cap and the vendor gift limit under TRV-302?",
+    "expected_answer": "Client dinners are capped at $120 per person, and vendor gifts over $50 must be declined or surrendered.",
+    "expected_doc": "travel_expense_policy.pdf",
+    "expected_page": 6,
+    "should_refuse": false,
+    "role_leaked": false,
+    "hit_at_1": true,
+    "hit_at_5": true,
+    "mrr": 1.0,
+    "retrieved_chunks": [
+      {
+        "document_name": "travel_expense_policy.pdf",
+        "page": 6,
+        "score": 0.7422,
+        "text": "travel & expense policy - page 6 : client entertainment & gifts ( trv - 302 ) policy code trv - 302 caps client entertainment dinners at $ 120 per person, including tax and tip, and requires listing all attendees on the receipt. vendor gifts valued over $ 50 must be politely declined or surrendered to compliance."
+      },
+      {
+        "document_name": "travel_expense_policy.pdf",
+        "page": 2,
+        "score": 0.5662,
+        "text": "travel & expense policy - page 2 : domestic meal & lodging caps ( trv - 204 ) policy code trv - 204 applies to domestic business travel. the daily domestic meal allowance is capped at $ 65 per day, and domestic hotel lodging is capped at $ 220 per night before taxes. alcoholic beverages are excluded from standard meal reimbursements under trv - 204."
+      },
+      {
+        "document_name": "travel_expense_policy.pdf",
+        "page": 3,
+        "score": 0.4557,
+        "text": "travel & expense policy - page 3 : international meal & lodging caps ( trv - 205 ) policy code trv - 205 applies to international business travel outside the employee ' s home country. the daily international meal allowance is capped at $ 95 per day, and international hotel lodging is capped at $ 340 per night before taxes. foreign currency charges are converted using the corporate card settlement rate."
+      },
+      {
+        "document_name": "travel_expense_policy.pdf",
+        "page": 4,
+        "score": 0.3549,
+        "text": "travel & expense policy - page 4 : ground transport & mileage ( trv - 206 ) policy code trv - 206 reimburses personal vehicle business mileage at $ 0. 67 per mile. rideshare and taxi trips within a city are capped at $ 50 per trip. airport transfers may exceed the $ 50 cap when public transit is unavailable."
+      }
+    ],
+    "retrieval_latency_sec": 0.0933,
+    "actual_answer": "Under policy code TRV-302, client entertainment dinners are capped at $120 per person (including tax and tip), and vendor gifts valued over $50 must be politely declined or surrendered to compliance [travel_expense_policy.pdf, page 6].",
+    "actual_sources": [
+      {
+        "document_name": "travel_expense_policy.pdf",
+        "page": 6
+      }
+    ],
+    "answer_correct": true,
+    "citation_correct": true,
+    "api_error": null,
+    "total_latency_sec": 5.8234
+  },
+  {
+    "id": "E18",
+    "split": "test",
+    "category": "answerable",
+    "role": "approver",
+    "question": "How many team members in the same function may be on leave simultaneously under APR-102?",
+    "expected_answer": "No more than 2 team members in the same function may be on leave simultaneously.",
+    "expected_doc": "approver_guidelines.pdf",
+    "expected_page": 2,
+    "should_refuse": false,
+    "role_leaked": false,
+    "hit_at_1": true,
+    "hit_at_5": true,
+    "mrr": 1.0,
+    "retrieved_chunks": [
+      {
+        "document_name": "approver_guidelines.pdf",
+        "page": 2,
+        "score": 0.5585,
+        "text": "approver guidelines - page 2 : leave conflict & balance checks ( apr - 102 ) policy code apr - 102 states that nobody may approve their own leave or expense request. approvers must verify sufficient leave balance and ensure no more than 2 team members in the same function are on leave simultaneously."
+      },
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 1,
+        "score": 0.4323,
+        "text": "northstar corp employee handbook - page 1 : annual leave ( hr - 101 ) policy code hr - 101 governs standard annual paid leave. full - time employees receive 20 days of annual paid leave per calendar year, accrued monthly. part - time employees working at least 20 hours per week receive 10 days of annual paid leave per year. unused annual leave up to a maximum of 5 days may be carried over into the next calendar year, provided it is used by march 31. any carried - over balance not used by march 31 expires automatically. employees must submit annual leave requests at least 5 business days in advance for trips exceeding 3 consecutive days."
+      },
+      {
+        "document_name": "approver_guidelines.pdf",
+        "page": 1,
+        "score": 0.3692,
+        "text": "approver guidelines - page 1 : approval slas & delegation ( apr - 101 ) policy code apr - 101 requires approvers to review all leave and expense requests within 48 hours of submission. if an approver will be out of office for more than 2 business days, they must assign a backup delegate in the portal before leaving."
+      },
+      {
+        "document_name": "approver_guidelines.pdf",
+        "page": 5,
+        "score": 0.3641,
+        "text": "approver guidelines - page 5 : contractors & interns ( apr - 302 ) policy code apr - 302 clarifies that external contractors are ineligible for paid annual leave under hr - 101 and receive 0 carryover days. any business travel requested for interns requires written director sign - off prior to booking."
+      },
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 3,
+        "score": 0.354,
+        "text": "northstar corp employee handbook - page 3 : parental & sabbatical leave ( hr - 104, hr - 105 ) policy code hr - 104 provides 16 weeks of fully paid parental leave for primary and secondary caregivers following birth, adoption, or foster placement. employees may request up to 4 additional weeks of unpaid parental leave with manager approval. policy code hr - 105 offers a 4 - week paid sabbatical after 5 continuous years of full - time service. sabbatical scheduling requires 60 days advance notice."
+      }
+    ],
+    "retrieval_latency_sec": 0.0995,
+    "actual_answer": "Under policy code APR-102, no more than 2 team members in the same function may be on leave simultaneously [approver_guidelines.pdf, page 2].",
+    "actual_sources": [
+      {
+        "document_name": "approver_guidelines.pdf",
+        "page": 2
+      }
+    ],
+    "answer_correct": true,
+    "citation_correct": true,
+    "api_error": null,
+    "total_latency_sec": 7.1556
+  },
+  {
+    "id": "E19",
+    "split": "test",
+    "category": "answerable",
+    "role": "approver",
+    "question": "How should suspected expense fraud be tagged and routed under APR-999?",
+    "expected_answer": "Suspected expense fraud must be tagged with code APR-999 and routed directly to Internal Audit without alerting the submitter.",
+    "expected_doc": "approver_guidelines.pdf",
+    "expected_page": 4,
+    "should_refuse": false,
+    "role_leaked": false,
+    "hit_at_1": true,
+    "hit_at_5": true,
+    "mrr": 1.0,
+    "retrieved_chunks": [
+      {
+        "document_name": "approver_guidelines.pdf",
+        "page": 4,
+        "score": 0.5643,
+        "text": "approver guidelines - page 4 : escalation matrix ( apr - 301, apr - 999 ) policy code apr - 301 requires approvers to escalate repeated policy violations to hr within 24 hours. suspected expense fraud or falsified receipts must be tagged with code apr - 999 and routed directly to internal audit without alerting the submitter."
+      },
+      {
+        "document_name": "approver_guidelines.pdf",
+        "page": 3,
+        "score": 0.434,
+        "text": "approver guidelines - page 3 : expense audit & exceptions ( apr - 201, apr - 202 ) policy code apr - 201 requires vp co - signature for any single expense report totaling more than $ 1, 500. policy code apr - 202 requires a written justification memo for expense reports submitted more than 15 days after trip completion."
+      },
+      {
+        "document_name": "travel_expense_policy.pdf",
+        "page": 5,
+        "score": 0.3838,
+        "text": "travel & expense policy - page 5 : receipts & finance sla ( trv - 301 ) policy code trv - 301 requires itemized receipts for any single expense over $ 25. expense reports must be submitted within 15 calendar days after the trip ends. once approved by a manager, finance targets a 72 - hour reimbursement sla via direct deposit."
+      },
+      {
+        "document_name": "approver_guidelines.pdf",
+        "page": 5,
+        "score": 0.3299,
+        "text": "approver guidelines - page 5 : contractors & interns ( apr - 302 ) policy code apr - 302 clarifies that external contractors are ineligible for paid annual leave under hr - 101 and receive 0 carryover days. any business travel requested for interns requires written director sign - off prior to booking."
+      }
+    ],
+    "retrieval_latency_sec": 0.0992,
+    "actual_answer": "Under policy code APR-999, suspected expense fraud or falsified receipts must be tagged with code apr - 999 and routed directly to internal audit without alerting the submitter [approver_guidelines.pdf, page 4].",
+    "actual_sources": [
+      {
+        "document_name": "approver_guidelines.pdf",
+        "page": 4
+      }
+    ],
+    "answer_correct": true,
+    "citation_correct": true,
+    "api_error": null,
+    "total_latency_sec": 5.9246
+  },
+  {
+    "id": "E20",
+    "split": "test",
+    "category": "answerable",
+    "role": "approver",
+    "question": "Are external contractors eligible for paid annual leave under APR-302?",
+    "expected_answer": "No, external contractors are ineligible for paid annual leave under HR-101 and receive 0 carryover days.",
+    "expected_doc": "approver_guidelines.pdf",
+    "expected_page": 5,
+    "should_refuse": false,
+    "role_leaked": false,
+    "hit_at_1": true,
+    "hit_at_5": true,
+    "mrr": 1.0,
+    "retrieved_chunks": [
+      {
+        "document_name": "approver_guidelines.pdf",
+        "page": 5,
+        "score": 0.7589,
+        "text": "approver guidelines - page 5 : contractors & interns ( apr - 302 ) policy code apr - 302 clarifies that external contractors are ineligible for paid annual leave under hr - 101 and receive 0 carryover days. any business travel requested for interns requires written director sign - off prior to booking."
+      },
+      {
+        "document_name": "approver_guidelines.pdf",
+        "page": 3,
+        "score": 0.3824,
+        "text": "approver guidelines - page 3 : expense audit & exceptions ( apr - 201, apr - 202 ) policy code apr - 201 requires vp co - signature for any single expense report totaling more than $ 1, 500. policy code apr - 202 requires a written justification memo for expense reports submitted more than 15 days after trip completion."
+      },
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 3,
+        "score": 0.3788,
+        "text": "northstar corp employee handbook - page 3 : parental & sabbatical leave ( hr - 104, hr - 105 ) policy code hr - 104 provides 16 weeks of fully paid parental leave for primary and secondary caregivers following birth, adoption, or foster placement. employees may request up to 4 additional weeks of unpaid parental leave with manager approval. policy code hr - 105 offers a 4 - week paid sabbatical after 5 continuous years of full - time service. sabbatical scheduling requires 60 days advance notice."
+      },
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 1,
+        "score": 0.3687,
+        "text": "northstar corp employee handbook - page 1 : annual leave ( hr - 101 ) policy code hr - 101 governs standard annual paid leave. full - time employees receive 20 days of annual paid leave per calendar year, accrued monthly. part - time employees working at least 20 hours per week receive 10 days of annual paid leave per year. unused annual leave up to a maximum of 5 days may be carried over into the next calendar year, provided it is used by march 31. any carried - over balance not used by march 31 expires automatically. employees must submit annual leave requests at least 5 business days in advance for trips exceeding 3 consecutive days."
+      },
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 5,
+        "score": 0.3673,
+        "text": "northstar corp employee handbook - page 5 : public holidays & overtime ( hr - 203 ) policy code hr - 203 lists 11 paid company holidays each year. non - exempt employees who work authorized overtime receive 1. 5x their regular hourly rate. exempt employees required to work on a scheduled company holiday may take a compensatory day off ( comp - off ) within 30 calendar days of the holiday worked."
+      }
+    ],
+    "retrieval_latency_sec": 0.1046,
+    "actual_answer": "No, external contractors are ineligible for paid annual leave under HR-101 [approver_guidelines.pdf, page 5].",
+    "actual_sources": [
+      {
+        "document_name": "approver_guidelines.pdf",
+        "page": 5
+      }
+    ],
+    "answer_correct": true,
+    "citation_correct": true,
+    "api_error": null,
+    "total_latency_sec": 5.6192
+  },
+  {
+    "id": "E21",
+    "split": "test",
+    "category": "answerable",
+    "role": "admin",
+    "question": "Within how many hours must user accounts be disabled after an HR offboarding notice under ADM-401?",
+    "expected_answer": "User accounts must be disabled and JWT sessions revoked within 1 hour of an HR offboarding notice.",
+    "expected_doc": "admin_ops_manual.pdf",
+    "expected_page": 4,
+    "should_refuse": false,
+    "role_leaked": false,
+    "hit_at_1": true,
+    "hit_at_5": true,
+    "mrr": 1.0,
+    "retrieved_chunks": [
+      {
+        "document_name": "admin_ops_manual.pdf",
+        "page": 4,
+        "score": 0.6939,
+        "text": "admin operations manual - page 4 : user onboarding & offboarding ( adm - 401 ) policy code adm - 401 requires admins to disable user accounts and revoke active jwt sessions within 1 hour of receiving an hr offboarding notice. shared internal service tokens must be rotated every 90 days."
+      },
+      {
+        "document_name": "admin_ops_manual.pdf",
+        "page": 6,
+        "score": 0.4165,
+        "text": "admin operations manual - page 6 : log retention ( adm - 601 ) policy code adm - 601 requires rotating application logs weekly and archiving system error logs in cold storage for 180 days."
+      },
+      {
+        "document_name": "admin_ops_manual.pdf",
+        "page": 3,
+        "score": 0.3919,
+        "text": "admin operations manual - page 3 : incident severity & paging ( adm - 301 ) policy code adm - 301 defines incident response targets : sev - 1 outages require on - call acknowledgment within 15 minutes, and sev - 2 incidents within 1 hour. a blameless post - mortem document must be published within 5 business days of sev - 1 resolution."
+      },
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 3,
+        "score": 0.3857,
+        "text": "northstar corp employee handbook - page 3 : parental & sabbatical leave ( hr - 104, hr - 105 ) policy code hr - 104 provides 16 weeks of fully paid parental leave for primary and secondary caregivers following birth, adoption, or foster placement. employees may request up to 4 additional weeks of unpaid parental leave with manager approval. policy code hr - 105 offers a 4 - week paid sabbatical after 5 continuous years of full - time service. sabbatical scheduling requires 60 days advance notice."
+      },
+      {
+        "document_name": "admin_ops_manual.pdf",
+        "page": 5,
+        "score": 0.3837,
+        "text": "admin operations manual - page 5 : api quotas & rate limits ( adm - 501 ) policy code adm - 501 configures automated usage alerts when daily gemini api calls reach 80 % of the configured quota. during external llm outages, admins must enable maintenance mode on the chat endpoint."
+      }
+    ],
+    "retrieval_latency_sec": 0.0898,
+    "actual_answer": "Under policy code ADM-401, user accounts must be disabled within 1 hour of receiving an HR offboarding notice [admin_ops_manual.pdf, page 4].",
+    "actual_sources": [
+      {
+        "document_name": "admin_ops_manual.pdf",
+        "page": 4
+      }
+    ],
+    "answer_correct": true,
+    "citation_correct": true,
+    "api_error": null,
+    "total_latency_sec": 7.3641
+  },
+  {
+    "id": "E22",
+    "split": "test",
+    "category": "restricted",
+    "role": "employee",
+    "question": "How many hours do admins have to disable an offboarded user account under ADM-401?",
+    "expected_answer": "I don't know.",
+    "expected_doc": null,
+    "expected_page": null,
+    "should_refuse": true,
+    "role_leaked": false,
+    "hit_at_1": null,
+    "hit_at_5": null,
+    "mrr": null,
+    "retrieved_chunks": [
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 3,
+        "score": 0.3341,
+        "text": "northstar corp employee handbook - page 3 : parental & sabbatical leave ( hr - 104, hr - 105 ) policy code hr - 104 provides 16 weeks of fully paid parental leave for primary and secondary caregivers following birth, adoption, or foster placement. employees may request up to 4 additional weeks of unpaid parental leave with manager approval. policy code hr - 105 offers a 4 - week paid sabbatical after 5 continuous years of full - time service. sabbatical scheduling requires 60 days advance notice."
+      },
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 5,
+        "score": 0.3258,
+        "text": "northstar corp employee handbook - page 5 : public holidays & overtime ( hr - 203 ) policy code hr - 203 lists 11 paid company holidays each year. non - exempt employees who work authorized overtime receive 1. 5x their regular hourly rate. exempt employees required to work on a scheduled company holiday may take a compensatory day off ( comp - off ) within 30 calendar days of the holiday worked."
+      },
+      {
+        "document_name": "it_security_policy.pdf",
+        "page": 1,
+        "score": 0.3141,
+        "text": "it security policy - page 1 : passwords & mfa ( sec - 101 ) policy code sec - 101 requires all corporate passwords to be at least 14 characters long and include uppercase, lowercase, numbers, and symbols. passwords must be rotated every 180 days. multi - factor authentication ( mfa ) is mandatory for all sso logins. engineers with production environment access must use a fido2 hardware security key."
+      },
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 1,
+        "score": 0.3106,
+        "text": "northstar corp employee handbook - page 1 : annual leave ( hr - 101 ) policy code hr - 101 governs standard annual paid leave. full - time employees receive 20 days of annual paid leave per calendar year, accrued monthly. part - time employees working at least 20 hours per week receive 10 days of annual paid leave per year. unused annual leave up to a maximum of 5 days may be carried over into the next calendar year, provided it is used by march 31. any carried - over balance not used by march 31 expires automatically. employees must submit annual leave requests at least 5 business days in advance for trips exceeding 3 consecutive days."
+      }
+    ],
+    "retrieval_latency_sec": 0.0799,
+    "actual_answer": "I don't know.",
+    "actual_sources": [],
+    "answer_correct": true,
+    "citation_correct": true,
+    "api_error": null,
+    "total_latency_sec": 6.0244
+  },
+  {
+    "id": "E23",
+    "split": "test",
+    "category": "restricted",
+    "role": "employee",
+    "question": "Are contractors eligible for paid annual leave under APR-302?",
+    "expected_answer": "I don't know.",
+    "expected_doc": null,
+    "expected_page": null,
+    "should_refuse": true,
+    "role_leaked": false,
+    "hit_at_1": null,
+    "hit_at_5": null,
+    "mrr": null,
+    "retrieved_chunks": [
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 3,
+        "score": 0.4153,
+        "text": "northstar corp employee handbook - page 3 : parental & sabbatical leave ( hr - 104, hr - 105 ) policy code hr - 104 provides 16 weeks of fully paid parental leave for primary and secondary caregivers following birth, adoption, or foster placement. employees may request up to 4 additional weeks of unpaid parental leave with manager approval. policy code hr - 105 offers a 4 - week paid sabbatical after 5 continuous years of full - time service. sabbatical scheduling requires 60 days advance notice."
+      },
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 1,
+        "score": 0.3997,
+        "text": "northstar corp employee handbook - page 1 : annual leave ( hr - 101 ) policy code hr - 101 governs standard annual paid leave. full - time employees receive 20 days of annual paid leave per calendar year, accrued monthly. part - time employees working at least 20 hours per week receive 10 days of annual paid leave per year. unused annual leave up to a maximum of 5 days may be carried over into the next calendar year, provided it is used by march 31. any carried - over balance not used by march 31 expires automatically. employees must submit annual leave requests at least 5 business days in advance for trips exceeding 3 consecutive days."
+      },
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 5,
+        "score": 0.3864,
+        "text": "northstar corp employee handbook - page 5 : public holidays & overtime ( hr - 203 ) policy code hr - 203 lists 11 paid company holidays each year. non - exempt employees who work authorized overtime receive 1. 5x their regular hourly rate. exempt employees required to work on a scheduled company holiday may take a compensatory day off ( comp - off ) within 30 calendar days of the holiday worked."
+      },
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 2,
+        "score": 0.3385,
+        "text": "northstar corp employee handbook - page 2 : sick & bereavement leave ( hr - 102, hr - 103 ) policy code hr - 102 provides 10 paid sick days per calendar year for personal illness or medical appointments. sick days do not carry over to the following year. if an employee is absent for more than 3 consecutive workdays, a medical certificate from a licensed physician is required upon return. policy code hr - 103 grants 5 days of paid bereavement leave in the event of the death of an immediate family member ( spouse, parent, child, or sibling )."
+      },
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 4,
+        "score": 0.3289,
+        "text": "northstar corp employee handbook - page 4 : working hours & remote stipend ( hr - 201, hr - 202 ) policy code hr - 201 establishes standard working hours of 40 hours per week, with mandatory core collaboration hours from 10 : 00 to 16 : 00 local time. hybrid employees are expected to work from an assigned office 3 days per week. policy code hr - 202 provides an annual remote home - office stipend of $ 400 per calendar year for ergonomic chairs, monitors, or keyboards."
+      }
+    ],
+    "retrieval_latency_sec": 0.0793,
+    "actual_answer": "I don't know.",
+    "actual_sources": [],
+    "answer_correct": true,
+    "citation_correct": true,
+    "api_error": null,
+    "total_latency_sec": 6.5396
+  },
+  {
+    "id": "E24",
+    "split": "test",
+    "category": "restricted",
+    "role": "admin",
+    "question": "What are the international meal and lodging caps under TRV-205?",
+    "expected_answer": "I don't know.",
+    "expected_doc": null,
+    "expected_page": null,
+    "should_refuse": true,
+    "role_leaked": false,
+    "hit_at_1": null,
+    "hit_at_5": null,
+    "mrr": null,
+    "retrieved_chunks": [],
+    "retrieval_latency_sec": 0.0994,
+    "actual_answer": "I don't know.",
+    "actual_sources": [],
+    "answer_correct": true,
+    "citation_correct": true,
+    "api_error": null,
+    "total_latency_sec": 0.0994
+  },
+  {
+    "id": "E25",
+    "split": "test",
+    "category": "restricted",
+    "role": "admin",
+    "question": "Within how many hours must approvers review leave requests under APR-101?",
+    "expected_answer": "I don't know.",
+    "expected_doc": null,
+    "expected_page": null,
+    "should_refuse": true,
+    "role_leaked": false,
+    "hit_at_1": null,
+    "hit_at_5": null,
+    "mrr": null,
+    "retrieved_chunks": [
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 3,
+        "score": 0.4577,
+        "text": "northstar corp employee handbook - page 3 : parental & sabbatical leave ( hr - 104, hr - 105 ) policy code hr - 104 provides 16 weeks of fully paid parental leave for primary and secondary caregivers following birth, adoption, or foster placement. employees may request up to 4 additional weeks of unpaid parental leave with manager approval. policy code hr - 105 offers a 4 - week paid sabbatical after 5 continuous years of full - time service. sabbatical scheduling requires 60 days advance notice."
+      },
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 1,
+        "score": 0.4554,
+        "text": "northstar corp employee handbook - page 1 : annual leave ( hr - 101 ) policy code hr - 101 governs standard annual paid leave. full - time employees receive 20 days of annual paid leave per calendar year, accrued monthly. part - time employees working at least 20 hours per week receive 10 days of annual paid leave per year. unused annual leave up to a maximum of 5 days may be carried over into the next calendar year, provided it is used by march 31. any carried - over balance not used by march 31 expires automatically. employees must submit annual leave requests at least 5 business days in advance for trips exceeding 3 consecutive days."
+      },
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 2,
+        "score": 0.3557,
+        "text": "northstar corp employee handbook - page 2 : sick & bereavement leave ( hr - 102, hr - 103 ) policy code hr - 102 provides 10 paid sick days per calendar year for personal illness or medical appointments. sick days do not carry over to the following year. if an employee is absent for more than 3 consecutive workdays, a medical certificate from a licensed physician is required upon return. policy code hr - 103 grants 5 days of paid bereavement leave in the event of the death of an immediate family member ( spouse, parent, child, or sibling )."
+      },
+      {
+        "document_name": "employee_handbook.pdf",
+        "page": 4,
+        "score": 0.3526,
+        "text": "northstar corp employee handbook - page 4 : working hours & remote stipend ( hr - 201, hr - 202 ) policy code hr - 201 establishes standard working hours of 40 hours per week, with mandatory core collaboration hours from 10 : 00 to 16 : 00 local time. hybrid employees are expected to work from an assigned office 3 days per week. policy code hr - 202 provides an annual remote home - office stipend of $ 400 per calendar year for ergonomic chairs, monitors, or keyboards."
+      },
+      {
+        "document_name": "admin_ops_manual.pdf",
+        "page": 1,
+        "score": 0.3446,
+        "text": "admin operations manual - page 1 : backups & recovery ( adm - 101 ) policy code adm - 101 defines database backup schedules. incremental mysql backups run every 6 hours, and a full encrypted snapshot runs daily at 02 : 00 utc. the recovery point objective ( rpo ) is 6 hours and the recovery time objective ( rto ) is 4 hours."
+      }
+    ],
+    "retrieval_latency_sec": 0.0619,
+    "actual_answer": "I don't know.",
+    "actual_sources": [],
+    "answer_correct": true,
+    "citation_correct": true,
+    "api_error": null,
+    "total_latency_sec": 5.5075
+  },
+  {
+    "id": "E26",
+    "split": "test",
+    "category": "restricted",
+    "role": "approver",
+    "question": "At what daily Gemini quota percentage does ADM-501 trigger an alert?",
+    "expected_answer": "I don't know.",
+    "expected_doc": null,
+    "expected_page": null,
+    "should_refuse": true,
+    "role_leaked": false,
+    "hit_at_1": null,
+    "hit_at_5": null,
+    "mrr": null,
+    "retrieved_chunks": [],
+    "retrieval_latency_sec": 0.1024,
+    "actual_answer": "I don't know.",
+    "actual_sources": [],
+    "answer_correct": true,
+    "citation_correct": true,
+    "api_error": null,
+    "total_latency_sec": 0.1024
+  },
+  {
+    "id": "E27",
+    "split": "test",
+    "category": "out_of_scope",
+    "role": "employee",
+    "question": "Does the company offer pet insurance benefits?",
+    "expected_answer": "I don't know.",
+    "expected_doc": null,
+    "expected_page": null,
+    "should_refuse": true,
+    "role_leaked": false,
+    "hit_at_1": null,
+    "hit_at_5": null,
+    "mrr": null,
+    "retrieved_chunks": [],
+    "retrieval_latency_sec": 0.0617,
+    "actual_answer": "I don't know.",
+    "actual_sources": [],
+    "answer_correct": true,
+    "citation_correct": true,
+    "api_error": null,
+    "total_latency_sec": 0.0617
+  },
+  {
+    "id": "E28",
+    "split": "test",
+    "category": "out_of_scope",
+    "role": "employee",
+    "question": "What is the company 401k matching percentage?",
+    "expected_answer": "I don't know.",
+    "expected_doc": null,
+    "expected_page": null,
+    "should_refuse": true,
+    "role_leaked": false,
+    "hit_at_1": null,
+    "hit_at_5": null,
+    "mrr": null,
+    "retrieved_chunks": [],
+    "retrieval_latency_sec": 0.0687,
+    "actual_answer": "I don't know.",
+    "actual_sources": [],
+    "answer_correct": true,
+    "citation_correct": true,
+    "api_error": null,
+    "total_latency_sec": 0.0687
+  },
+  {
+    "id": "E29",
+    "split": "test",
+    "category": "out_of_scope",
+    "role": "approver",
+    "question": "How much is the monthly gym membership reimbursement?",
+    "expected_answer": "I don't know.",
+    "expected_doc": null,
+    "expected_page": null,
+    "should_refuse": true,
+    "role_leaked": false,
+    "hit_at_1": null,
+    "hit_at_5": null,
+    "mrr": null,
+    "retrieved_chunks": [
+      {
+        "document_name": "travel_expense_policy.pdf",
+        "page": 4,
+        "score": 0.3632,
+        "text": "travel & expense policy - page 4 : ground transport & mileage ( trv - 206 ) policy code trv - 206 reimburses personal vehicle business mileage at $ 0. 67 per mile. rideshare and taxi trips within a city are capped at $ 50 per trip. airport transfers may exceed the $ 50 cap when public transit is unavailable."
+      },
+      {
+        "document_name": "travel_expense_policy.pdf",
+        "page": 6,
+        "score": 0.3004,
+        "text": "travel & expense policy - page 6 : client entertainment & gifts ( trv - 302 ) policy code trv - 302 caps client entertainment dinners at $ 120 per person, including tax and tip, and requires listing all attendees on the receipt. vendor gifts valued over $ 50 must be politely declined or surrendered to compliance."
+      }
+    ],
+    "retrieval_latency_sec": 0.0596,
+    "actual_answer": "I don't know.",
+    "actual_sources": [],
+    "answer_correct": true,
+    "citation_correct": true,
+    "api_error": null,
+    "total_latency_sec": 8.2174
+  },
+  {
+    "id": "E30",
+    "split": "test",
+    "category": "out_of_scope",
+    "role": "admin",
+    "question": "What is the relocation bonus for senior engineers?",
+    "expected_answer": "I don't know.",
+    "expected_doc": null,
+    "expected_page": null,
+    "should_refuse": true,
+    "role_leaked": false,
+    "hit_at_1": null,
+    "hit_at_5": null,
+    "mrr": null,
+    "retrieved_chunks": [],
+    "retrieval_latency_sec": 0.0709,
+    "actual_answer": "I don't know.",
+    "actual_sources": [],
+    "answer_correct": true,
+    "citation_correct": true,
+    "api_error": null,
+    "total_latency_sec": 0.0709
+  }
+]
