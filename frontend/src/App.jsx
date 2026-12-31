@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { clearToken, getMe, getToken, logout, setUnauthorizedHandler } from "./api";
+import ApprovalsPage from "./pages/ApprovalsPage";
 import ChatPage from "./pages/ChatPage";
 import LoginPage from "./pages/LoginPage";
+import MyRequestsPage from "./pages/MyRequestsPage";
 import UploadPage from "./pages/UploadPage";
 
 export default function App() {
@@ -73,6 +75,22 @@ export default function App() {
             >
               Chat
             </button>
+            <button
+              type="button"
+              className={`nav-btn ${activeTab === "requests" ? "active" : ""}`}
+              onClick={() => setActiveTab("requests")}
+            >
+              My Tickets &amp; Leave
+            </button>
+            {user.role === "approver" && (
+              <button
+                type="button"
+                className={`nav-btn ${activeTab === "approvals" ? "active" : ""}`}
+                onClick={() => setActiveTab("approvals")}
+              >
+                Approvals
+              </button>
+            )}
             {user.role === "admin" && (
               <button
                 type="button"
@@ -96,7 +114,15 @@ export default function App() {
       </header>
 
       <main className="main-content">
-        {activeTab === "upload" && user.role === "admin" ? <UploadPage /> : <ChatPage />}
+        {activeTab === "upload" && user.role === "admin" ? (
+          <UploadPage />
+        ) : activeTab === "approvals" && user.role === "approver" ? (
+          <ApprovalsPage />
+        ) : activeTab === "requests" ? (
+          <MyRequestsPage />
+        ) : (
+          <ChatPage />
+        )}
       </main>
     </div>
   );

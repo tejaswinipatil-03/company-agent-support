@@ -1,4 +1,5 @@
 from datetime import datetime
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
@@ -54,6 +55,53 @@ class SourceCitation(BaseModel):
     page: int
 
 
+class PendingActionSummary(BaseModel):
+    action_id: str
+    action_type: str
+    summary: str
+    details: dict
+    expires_at: datetime
+
+
 class AskResponse(BaseModel):
     answer: str
-    sources: list[SourceCitation]
+    sources: list[SourceCitation] = []
+    intent: str = "question"
+    pending_action: PendingActionSummary | None = None
+
+
+class ActionIdRequest(BaseModel):
+    action_id: str = Field(min_length=1, max_length=36)
+
+
+class ConfirmActionResponse(BaseModel):
+    message: str
+    action_id: str
+    action_type: str
+    result: dict
+
+
+class ApprovalDecisionRequest(BaseModel):
+    decision: Literal["approved", "rejected"]
+    note: str | None = Field(default=None, max_length=500)
+
+
+class PendingApprovalItem(BaseModel):
+    id: int
+    user_id: int
+    user_email: str
+    user_name: str
+    start_date: str
+    end_date: str
+    days_requested: int
+    reason: str
+    status: str
+    created_at: datetime | None = None
+
+
+class ApprovalDecisionResponse(BaseModel):
+    id: int
+    status: str
+    approver_id: int
+    decision_note: str | None = None
+    annual_days_remaining: int

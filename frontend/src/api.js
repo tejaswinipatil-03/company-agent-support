@@ -107,3 +107,39 @@ export async function askQuestion(question) {
     body: JSON.stringify({ question }),
   });
 }
+
+export async function confirmAction(actionId) {
+  return apiFetch("/chat/confirm", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ action_id: actionId }),
+  });
+}
+
+export async function cancelAction(actionId) {
+  return apiFetch("/chat/cancel", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ action_id: actionId }),
+  });
+}
+
+export async function getMyTickets() {
+  return apiFetch("/tickets");
+}
+
+export async function getMyLeave() {
+  return apiFetch("/leave");
+}
+
+export async function getPendingApprovals() {
+  return apiFetch("/approvals/pending");
+}
+
+export async function decideApproval(requestId, decision, note = "") {
+  return apiFetch(`/approvals/${requestId}/decide`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ decision, note: note || null }),
+  });
+}

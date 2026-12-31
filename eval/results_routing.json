@@ -1,0 +1,86 @@
+[
+  {
+    "id": "R01",
+    "expected": "question",
+    "predicted": "question",
+    "correct": true,
+    "message": "How many days of annual paid leave do full-time employees get?"
+  },
+  {
+    "id": "R02",
+    "expected": "question",
+    "predicted": "question",
+    "correct": true,
+    "message": "What is the domestic hotel cap under TRV-204?"
+  },
+  {
+    "id": "R03",
+    "expected": "question",
+    "predicted": "question",
+    "correct": true,
+    "message": "Where should I forward phishing emails?"
+  },
+  {
+    "id": "R04",
+    "expected": "ticket",
+    "predicted": "ticket",
+    "correct": true,
+    "message": "My corporate VPN keeps disconnecting, please raise an IT ticket."
+  },
+  {
+    "id": "R05",
+    "expected": "ticket",
+    "predicted": "ticket",
+    "correct": true,
+    "message": "Create a support ticket: the 3rd floor printer is jammed."
+  },
+  {
+    "id": "R06",
+    "expected": "ticket",
+    "predicted": "ticket",
+    "correct": true,
+    "message": "I need to report a broken laptop keyboard to IT support."
+  },
+  {
+    "id": "R07",
+    "expected": "leave",
+    "predicted": "leave",
+    "correct": true,
+    "message": "Apply for annual leave from 2027-01-11 to 2027-01-13 for a family trip."
+  },
+  {
+    "id": "R08",
+    "expected": "leave",
+    "predicted": "leave",
+    "correct": true,
+    "message": "I want to request sick leave tomorrow because I have a fever."
+  },
+  {
+    "id": "R09",
+    "expected": "leave",
+    "predicted": "leave",
+    "correct": true,
+    "message": "Please book vacation time off next Monday and Tuesday."
+  },
+  {
+    "id": "R10",
+    "expected": "out_of_scope",
+    "predicted": "out_of_scope",
+    "correct": true,
+    "message": "Write a Python script to sort a list of numbers."
+  },
+  {
+    "id": "R11",
+    "expected": "out_of_scope",
+    "predicted": "out_of_scope",
+    "correct": true,
+    "message": "What is the weather forecast for Tokyo today?"
+  },
+  {
+    "id": "R12",
+    "expected": "out_of_scope",
+    "predicted": "out_of_scope",
+    "correct": true,
+    "message": "Tell me a short joke about programmers."
+  }
+]

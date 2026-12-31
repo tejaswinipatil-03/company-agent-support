@@ -7,8 +7,8 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
-from app import rag, vector_store
-from app.auth import seed_first_admin
+from app import agent, rag, vector_store
+from app.auth import ensure_leave_balances, seed_first_admin
 from app.config import settings
 from app.database import Base, get_db
 from app.main import app
@@ -27,6 +27,7 @@ def test_env(tmp_path, monkeypatch):
     Base.metadata.create_all(bind=TEST_ENGINE)
     db = TestingSessionLocal()
     seed_first_admin(db)
+    ensure_leave_balances(db)
 
     def _override_get_db():
         session = TestingSessionLocal()
@@ -44,6 +45,7 @@ def test_env(tmp_path, monkeypatch):
     monkeypatch.setattr(vector_store, "get_chroma_client", lambda: ephemeral_chroma)
     monkeypatch.setattr(settings, "upload_dir", str(tmp_path / "uploads"))
     monkeypatch.setattr(settings, "gemini_api_key", "test-fake-key")
+    monkeypatch.setattr(agent, "classify_message", lambda question, draft=None: {"intent": "question"})
 
     yield db, ephemeral_chroma
 
@@ -140,7 +142,8 @@ def test_role_isolation_and_mocked_gemini_citations(client, monkeypatch):
         json={"question": "Within how many hours must approvers review travel expense claims?"},
     )
     assert emp_res.status_code == 200
-    assert emp_res.json() == {"answer": "I don't know.", "sources": []}
+    assert emp_res.json()["answer"] == "I don't know."
+    assert emp_res.json()["sources"] == []
     assert len(captured_prompts) == 0
 
     # Admin cannot access employee_handbook.pdf because admin role was NOT selected
@@ -150,7 +153,8 @@ def test_role_isolation_and_mocked_gemini_citations(client, monkeypatch):
         json={"question": "How often are company laptops replaced by IT support?"},
     )
     assert admin_res.status_code == 200
-    assert admin_res.json() == {"answer": "I don't know.", "sources": []}
+    assert admin_res.json()["answer"] == "I don't know."
+    assert admin_res.json()["sources"] == []
     assert len(captured_prompts) == 0
 
     # Approver CAN access approver_rules.pdf
@@ -186,7 +190,8 @@ def test_unrelated_question_below_threshold_returns_idk(client, monkeypatch):
         json={"question": "What is the boiling point of liquid nitrogen on Mars?"},
     )
     assert res.status_code == 200
-    assert res.json() == {"answer": "I don't know.", "sources": []}
+    assert res.json()["answer"] == "I don't know."
+    assert res.json()["sources"] == []
     assert called is False
 
 
@@ -243,7 +248,8 @@ def test_gemini_idk_returns_empty_sources(client, monkeypatch):
         json={"question": "How often are company laptops replaced by IT support?"},
     )
     assert idk_res.status_code == 200
-    assert idk_res.json() == {"answer": "I don't know.", "sources": []}
+    assert idk_res.json()["answer"] == "I don't know."
+    assert idk_res.json()["sources"] == []
 
 
 def test_gemini_errors_are_logged_and_short_for_user(client, monkeypatch):

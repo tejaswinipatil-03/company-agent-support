@@ -1,0 +1,14 @@
+[
+  {"id": "R01", "expected_intent": "question", "message": "How many days of annual paid leave do full-time employees get?"},
+  {"id": "R02", "expected_intent": "question", "message": "What is the domestic hotel cap under TRV-204?"},
+  {"id": "R03", "expected_intent": "question", "message": "Where should I forward phishing emails?"},
+  {"id": "R04", "expected_intent": "ticket", "message": "My corporate VPN keeps disconnecting, please raise an IT ticket."},
+  {"id": "R05", "expected_intent": "ticket", "message": "Create a support ticket: the 3rd floor printer is jammed."},
+  {"id": "R06", "expected_intent": "ticket", "message": "I need to report a broken laptop keyboard to IT support."},
+  {"id": "R07", "expected_intent": "leave", "message": "Apply for annual leave from 2027-01-11 to 2027-01-13 for a family trip."},
+  {"id": "R08", "expected_intent": "leave", "message": "I want to request sick leave tomorrow because I have a fever."},
+  {"id": "R09", "expected_intent": "leave", "message": "Please book vacation time off next Monday and Tuesday."},
+  {"id": "R10", "expected_intent": "out_of_scope", "message": "Write a Python script to sort a list of numbers."},
+  {"id": "R11", "expected_intent": "out_of_scope", "message": "What is the weather forecast for Tokyo today?"},
+  {"id": "R12", "expected_intent": "out_of_scope", "message": "Tell me a short joke about programmers."}
+]

@@ -9,9 +9,11 @@ from sqlalchemy import text
 from app.auth import ensure_leave_balances, seed_first_admin
 from app.config import settings
 from app.database import Base, SessionLocal, engine
+from app.routers.approvals_router import router as approvals_router
 from app.routers.auth_router import router as auth_router
 from app.routers.chat_router import router as chat_router
 from app.routers.docs_router import router as docs_router
+from app.routers.support_router import router as support_router
 
 
 @asynccontextmanager
@@ -46,6 +48,8 @@ app.add_middleware(
 app.include_router(auth_router)
 app.include_router(docs_router)
 app.include_router(chat_router)
+app.include_router(approvals_router)
+app.include_router(support_router)
 
 
 @app.get("/health")

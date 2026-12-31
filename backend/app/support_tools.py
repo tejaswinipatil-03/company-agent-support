@@ -85,6 +85,7 @@ def create_ticket_for_user(
     title: str,
     description: str,
     category: str = "general",
+    commit: bool = True,
 ) -> dict:
     """Create a support ticket after verifying no similar open ticket exists (BR5)."""
     dup = check_similar_open_ticket(db, user_id, title, description)
@@ -102,8 +103,11 @@ def create_ticket_for_user(
         status=TicketStatusEnum.open,
     )
     db.add(ticket)
-    db.commit()
-    db.refresh(ticket)
+    if commit:
+        db.commit()
+        db.refresh(ticket)
+    else:
+        db.flush()
     return {
         "id": ticket.id,
         "title": ticket.title,
@@ -204,7 +208,12 @@ def check_leave_eligibility_for_user(
 
 
 def create_leave_request_for_user(
-    db: Session, user_id: int, start_date: date, end_date: date, reason: str
+    db: Session,
+    user_id: int,
+    start_date: date,
+    end_date: date,
+    reason: str,
+    commit: bool = True,
 ) -> dict:
     """Create a pending leave request with row-level locking on balance and requests."""
     days_requested, available_days = _validate_and_lock_leave(db, user_id, start_date, end_date)
@@ -218,8 +227,11 @@ def create_leave_request_for_user(
         status=LeaveStatusEnum.pending,
     )
     db.add(req)
-    db.commit()
-    db.refresh(req)
+    if commit:
+        db.commit()
+        db.refresh(req)
+    else:
+        db.flush()
     return {
         "id": req.id,
         "start_date": req.start_date.isoformat(),
