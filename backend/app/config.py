@@ -38,6 +38,11 @@ class Settings(BaseSettings):
     pending_action_expire_minutes: int = 15
     app_timezone: str = "Asia/Kolkata"
 
+    login_rate_limit_per_minute: int = 10
+    login_fail_limit_per_email: int = 5
+    login_fail_window_seconds: int = 300
+    chat_rate_limit_per_minute: int = 20
+
     @property
     def mysql_url(self) -> URL:
         return URL.create(

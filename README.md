@@ -23,3 +23,6 @@ Because neither `hybrid` nor `hybrid_rerank` beat `vector`, **`SEARCH_MODE=vecto
 - **API Errors**: `0`
 - **Latency**: `5.49s` avg / `8.88s` p95 (includes the `4.5s` `--delay` sleep on 25 Gemini calls; excluding the rate-limit sleep: **`1.89s` avg / `5.12s` p95**)
 - **Failure (`1/30`)**: `E11` — Gemini answered `phish@northstar` instead of `phish@northstar.example` (citation `it_security_policy.pdf, page 4` was still accurate).
+
+### Rate Limiting Note
+Login (per IP and per email) and chat (per user) rate limits are stored in memory in the backend process: counters reset when the backend restarts and require running with a **single backend worker**.

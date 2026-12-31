@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Request, status
 from fastapi.security import HTTPAuthorizationCredentials
 from sqlalchemy.orm import Session
 
@@ -13,24 +13,43 @@ from app.auth import (
     require_role,
     verify_password,
 )
-from app.database import get_db
 from app.config import settings
+from app.database import get_db
 from app.models import LeaveBalance, RevokedToken, RoleEnum, User
+from app.rate_limit import get_client_ip, login_email_fail_limiter, login_ip_limiter
 from app.schemas import LoginRequest, TokenResponse, UserCreate, UserResponse
 
 router = APIRouter(tags=["auth"])
 
 
 @router.post("/auth/login", response_model=TokenResponse)
-def login(payload: LoginRequest, db: Session = Depends(get_db)):
-    """Verify email and password and return a signed JWT token."""
+def login(payload: LoginRequest, request: Request, db: Session = Depends(get_db)):
+    """Verify email and password with IP and per-email temporary rate limits."""
+    client_ip = get_client_ip(request)
+    login_ip_limiter.check_and_hit(
+        key=f"ip:{client_ip}",
+        limit=settings.login_rate_limit_per_minute,
+        window_seconds=60,
+        detail="Too many login attempts from this IP. Please try again in a minute.",
+    )
+
+    email_key = f"email:{payload.email.strip().lower()}"
+    login_email_fail_limiter.check_only(
+        key=email_key,
+        limit=settings.login_fail_limit_per_email,
+        window_seconds=settings.login_fail_window_seconds,
+        detail="Too many failed login attempts for this account. Please try again later.",
+    )
+
     user = db.query(User).filter(User.email == payload.email).first()
     if user is None or not verify_password(payload.password, user.password_hash):
+        login_email_fail_limiter.record_hit(email_key, settings.login_fail_window_seconds)
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid email or password",
         )
 
+    login_email_fail_limiter.clear_key(email_key)
     token = create_access_token(user)
     return TokenResponse(access_token=token, user=user)
 
