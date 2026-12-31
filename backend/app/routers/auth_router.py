@@ -14,7 +14,8 @@ from app.auth import (
     verify_password,
 )
 from app.database import get_db
-from app.models import RevokedToken, RoleEnum, User
+from app.config import settings
+from app.models import LeaveBalance, RevokedToken, RoleEnum, User
 from app.schemas import LoginRequest, TokenResponse, UserCreate, UserResponse
 
 router = APIRouter(tags=["auth"])
@@ -79,6 +80,8 @@ def create_user(
         role=payload.role,
     )
     db.add(user)
+    db.flush()
+    db.add(LeaveBalance(user_id=user.id, annual_days_remaining=settings.default_leave_balance))
     db.commit()
     db.refresh(user)
     return user

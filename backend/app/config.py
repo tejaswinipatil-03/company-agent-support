@@ -33,6 +33,10 @@ class Settings(BaseSettings):
     max_upload_size_mb: int = 10
     upload_dir: str = "/app/uploads"
 
+    default_leave_balance: int = 20
+    pending_action_expire_minutes: int = 15
+    app_timezone: str = "Asia/Kolkata"
+
     @property
     def mysql_url(self) -> str:
         return (

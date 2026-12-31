@@ -6,7 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
 
-from app.auth import seed_first_admin
+from app.auth import ensure_leave_balances, seed_first_admin
 from app.config import settings
 from app.database import Base, SessionLocal, engine
 from app.routers.auth_router import router as auth_router
@@ -21,6 +21,7 @@ async def lifespan(_: FastAPI):
     db = SessionLocal()
     try:
         seed_first_admin(db)
+        ensure_leave_balances(db)
     finally:
         db.close()
     yield

@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 
 from app.config import settings
 from app.database import get_db
-from app.models import RevokedToken, RoleEnum, User
+from app.models import LeaveBalance, RevokedToken, RoleEnum, User
 
 bearer_scheme = HTTPBearer(auto_error=False)
 JWT_ALGORITHM = "HS256"
@@ -124,3 +124,16 @@ def seed_first_admin(db: Session) -> None:
     )
     db.add(admin)
     db.commit()
+
+
+def ensure_leave_balances(db: Session) -> int:
+    """Create default leave_balances rows for any users missing one."""
+    existing_user_ids = {row[0] for row in db.query(LeaveBalance.user_id).all()}
+    users_missing = db.query(User).filter(User.id.notin_(existing_user_ids)).all() if existing_user_ids else db.query(User).all()
+    created = 0
+    for u in users_missing:
+        db.add(LeaveBalance(user_id=u.id, annual_days_remaining=settings.default_leave_balance))
+        created += 1
+    if created:
+        db.commit()
+    return created
