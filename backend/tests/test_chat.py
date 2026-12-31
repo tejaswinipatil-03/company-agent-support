@@ -268,3 +268,90 @@ def test_gemini_errors_are_logged_and_short_for_user(client, monkeypatch):
     assert err_res.status_code == 502
     assert "secret-internal-gemini-stacktrace" not in err_res.json()["detail"]
     assert "temporarily unavailable" in err_res.json()["detail"].lower()
+
+
+def test_only_cited_retrieved_sources_are_returned(client, monkeypatch):
+    admin_headers = _login_headers(client, settings.admin_email, settings.admin_password)
+    client.post(
+        "/users",
+        headers=admin_headers,
+        json={
+            "email": "emp2@example.com",
+            "full_name": "Emp2",
+            "password": "password123",
+            "role": "employee",
+        },
+    )
+    emp_headers = _login_headers(client, "emp2@example.com", "password123")
+
+    client.post(
+        "/documents/upload",
+        headers=admin_headers,
+        files={
+            "file": (
+                "it_policy.pdf",
+                _make_pdf_bytes(["Company laptops are replaced every 36 months by IT support."]),
+                "application/pdf",
+            )
+        },
+        data={"allowed_roles": ["employee"]},
+    )
+    client.post(
+        "/documents/upload",
+        headers=admin_headers,
+        files={
+            "file": (
+                "hr_policy.pdf",
+                _make_pdf_bytes(["Company laptops must be returned to IT support upon leaving."]),
+                "application/pdf",
+            )
+        },
+        data={"allowed_roles": ["employee"]},
+    )
+
+    # Gemini cites only it_policy.pdf p.1 and hallucinates fake_doc.pdf p.9
+    monkeypatch.setattr(
+        rag,
+        "call_gemini",
+        lambda prompt: "Laptops are replaced every 36 months [it_policy.pdf, page 1] and [fake_doc.pdf, page 9].",
+    )
+
+    res = client.post(
+        "/chat/ask",
+        headers=emp_headers,
+        json={"question": "How often are company laptops replaced by IT support?"},
+    )
+    assert res.status_code == 200
+    assert res.json()["sources"] == [{"document_name": "it_policy.pdf", "page": 1}]
+
+
+def test_hybrid_search_preserves_codes_and_role_filtering(client, monkeypatch):
+    admin_headers, emp_headers, _ = _seed_users_and_docs(client)
+    vector_store.invalidate_bm25_index()
+
+    monkeypatch.setattr(settings, "search_mode", "hybrid")
+    # Admin cannot see employee_handbook.pdf even in hybrid mode
+    admin_chunks = vector_store.search_chunks(
+        query="laptops IT support", role=vector_store.RoleEnum.admin, mode="hybrid"
+    )
+    assert all(c["document_name"] != "employee_handbook.pdf" for c in admin_chunks)
+
+    # Upload a doc with policy code TRV-204 for employee
+    client.post(
+        "/documents/upload",
+        headers=admin_headers,
+        files={
+            "file": (
+                "travel.pdf",
+                _make_pdf_bytes(["Policy TRV-204 caps domestic meals at $65 per day."]),
+                "application/pdf",
+            )
+        },
+        data={"allowed_roles": ["employee"]},
+    )
+
+    emp_chunks = vector_store.search_chunks(
+        query="TRV-204", role=vector_store.RoleEnum.employee, mode="hybrid"
+    )
+    assert len(emp_chunks) >= 1
+    assert emp_chunks[0]["document_name"] == "travel.pdf"

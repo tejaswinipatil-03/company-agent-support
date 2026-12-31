@@ -1,5 +1,6 @@
 from concurrent.futures import ThreadPoolExecutor, TimeoutError as FuturesTimeoutError
 import logging
+import re
 
 from fastapi import HTTPException, status
 from google import genai
@@ -8,7 +9,7 @@ from google.genai import types
 from app.config import settings
 from app.models import RoleEnum
 from app.schemas import AskResponse, SourceCitation
-from app.vector_store import search_role_chunks
+from app.vector_store import search_chunks
 
 logger = logging.getLogger(__name__)
 
@@ -82,9 +83,26 @@ def call_gemini(prompt: str) -> str:
     return answer or "I don't know."
 
 
+def extract_cited_sources(answer: str, chunks: list[dict]) -> list[SourceCitation]:
+    """Return only sources that Gemini actually cited and that exist in retrieved chunks."""
+    seen: set[tuple[str, int]] = set()
+    sources: list[SourceCitation] = []
+    for c in chunks:
+        doc_name = c["document_name"]
+        page = int(c["page"])
+        key = (doc_name, page)
+        if key in seen:
+            continue
+        pattern = rf"{re.escape(doc_name)}[^0-9\n]{{0,20}}(?:page|p\.?)\s*{page}\b"
+        if re.search(pattern, answer, re.IGNORECASE):
+            seen.add(key)
+            sources.append(SourceCitation(document_name=doc_name, page=page))
+    return sources
+
+
 def answer_question(question: str, role: RoleEnum) -> AskResponse:
     """Search role-permitted chunks and generate a grounded answer."""
-    chunks = search_role_chunks(query=question, role=role)
+    chunks = search_chunks(query=question, role=role)
     if not chunks:
         return AskResponse(answer="I don't know.", sources=[])
 
@@ -95,12 +113,5 @@ def answer_question(question: str, role: RoleEnum) -> AskResponse:
     if normalized.rstrip(".") == "i don't know" or normalized.startswith("i don't know"):
         return AskResponse(answer="I don't know.", sources=[])
 
-    seen: set[tuple[str, int]] = set()
-    sources: list[SourceCitation] = []
-    for c in chunks:
-        key = (c["document_name"], c["page"])
-        if key not in seen:
-            seen.add(key)
-            sources.append(SourceCitation(document_name=c["document_name"], page=c["page"]))
-
+    sources = extract_cited_sources(answer, chunks)
     return AskResponse(answer=answer, sources=sources)

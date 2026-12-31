@@ -44,6 +44,7 @@ services:
     volumes:
       - uploaded_files:/app/uploads
       - model_cache:/app/model_cache
+      - ./eval:/app/eval
     depends_on:
       mysql:
         condition: service_healthy
